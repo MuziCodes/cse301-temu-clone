@@ -89,6 +89,7 @@ function renderAdtsOutput(overview) {
       ["Order-Dispatcher Alive", conc.threads?.["Order-Dispatcher"] ? "Active" : "Idle"],
       ["Audit-Logger Alive", conc.threads?.["Audit-Logger"] ? "Active" : "Idle"],
       ["Processed Auto-Orders", conc.processed_orders ?? 0],
+      ["Squad RLock Joins", conc.squad_coordinator?.total_locked_joins ?? 0],
     ])
   );
 

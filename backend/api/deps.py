@@ -10,7 +10,9 @@ from fastapi import Depends, Request
 from backend.adt.queue_adt import OrderQueue
 from backend.adt.sparse_matrix_adt import SparseMatrix
 from backend.concurrency.order_worker import OrderDispatcher
+from backend.concurrency.squad_simulator import SquadDropCoordinator
 from backend.db.database import DatabaseManager
+from backend.db.group_buy_repo import GroupBuyRepository
 from backend.db.security import TokenService
 from backend.domain.cart import ShoppingCart
 from backend.resilience.exceptions import (
@@ -28,12 +30,16 @@ class AppContainer:
         token_service: TokenService,
         order_queue: OrderQueue[str],
         dispatcher: OrderDispatcher,
+        group_buy_repo: GroupBuyRepository,
+        squad_coordinator: SquadDropCoordinator,
     ) -> None:
         """Initialize service singletons and thread-safe cart registry."""
         self.db = db
         self.token_service = token_service
         self.order_queue = order_queue
         self.dispatcher = dispatcher
+        self.group_buy_repo = group_buy_repo
+        self.squad_coordinator = squad_coordinator
         self._carts: dict[str, ShoppingCart] = {}
         self._cart_lock = threading.Lock()
 

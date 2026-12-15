@@ -159,6 +159,9 @@ export function renderCart() {
     if ((p.flash_savings_cents || 0) > 0) {
       addLine("Flash Deal Savings", `-${formatCents(p.flash_savings_cents)}`);
     }
+    if ((p.squad_savings_cents || 0) > 0) {
+      addLine("Squad Wholesale Savings", `-${formatCents(p.squad_savings_cents)}`);
+    }
     if ((p.coupon_discount_cents || 0) > 0) {
       addLine(`Coupon (${p.applied_coupon || cart.applied_coupon_code})`, `-${formatCents(p.coupon_discount_cents)}`);
     } else if (cart.applied_coupon_code) {

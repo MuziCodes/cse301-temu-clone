@@ -52,6 +52,16 @@ def build_cart_lines_and_pricing(
             if prod is not None
             else entry.unit_price_cents
         )
+        standard_cents = (
+            int(prod["effective_cents"])
+            if prod is not None
+            else entry.unit_price_cents
+        )
+        squad_savings_cents = (
+            max(0, standard_cents - entry.unit_price_cents)
+            if entry.variant.startswith("Squad Drop")
+            else 0
+        )
         image_path = (
             str(prod["image_path"])
             if prod is not None
@@ -64,6 +74,7 @@ def build_cart_lines_and_pricing(
                 original_cents=original_cents,
                 unit_cents=entry.unit_price_cents,
                 quantity=entry.quantity,
+                squad_savings_cents=squad_savings_cents,
             )
         )
         serialized_items.append(
@@ -73,6 +84,7 @@ def build_cart_lines_and_pricing(
                 "variant": entry.variant,
                 "unit_price_cents": entry.unit_price_cents,
                 "original_cents": original_cents,
+                "squad_savings_cents": squad_savings_cents,
                 "quantity": entry.quantity,
                 "line_total_cents": entry.unit_price_cents * entry.quantity,
                 "image_path": image_path,
@@ -88,11 +100,12 @@ def build_cart_lines_and_pricing(
     return serialized_items, asdict(summary)
 
 
-def _serialize_cart(
+def serialize_cart(
     cart: ShoppingCart,
     db: DatabaseManager,
     performed: bool | None = None,
 ) -> dict[str, Any]:
+    """Serialize ShoppingCart items, pricing summary, and undo/redo depths."""
     items, pricing = build_cart_lines_and_pricing(cart, db)
     undo_depth, redo_depth = cart.history_depth()
     payload: dict[str, Any] = {
@@ -119,7 +132,7 @@ def get_cart(
     """Return current cart items, pricing breakdown, and undo/redo depths."""
     cart_key = resolve_cart_key(request, user)
     cart = container.get_or_create_cart(cart_key)
-    return _serialize_cart(cart, container.db)
+    return serialize_cart(cart, container.db)
 
 
 @router.post("/items")
@@ -150,7 +163,7 @@ def add_cart_item(
         )
     except ValueError as exc:
         raise ValidationError(str(exc)) from exc
-    return _serialize_cart(cart, container.db)
+    return serialize_cart(cart, container.db)
 
 
 @router.patch("/items/{sku}")
@@ -177,7 +190,7 @@ def update_cart_item(
         raise ResourceNotFoundError(str(exc)) from exc
     except ValueError as exc:
         raise ValidationError(str(exc)) from exc
-    return _serialize_cart(cart, container.db)
+    return serialize_cart(cart, container.db)
 
 
 @router.delete("/items/{sku}")
@@ -195,7 +208,7 @@ def remove_cart_item(
         cart.remove_item(sku, variant=variant)
     except KeyError as exc:
         raise ResourceNotFoundError(str(exc)) from exc
-    return _serialize_cart(cart, container.db)
+    return serialize_cart(cart, container.db)
 
 
 @router.post("/undo")
@@ -208,7 +221,7 @@ def undo_cart(
     cart_key = resolve_cart_key(request, user)
     cart = container.get_or_create_cart(cart_key)
     performed = cart.undo()
-    return _serialize_cart(cart, container.db, performed=performed)
+    return serialize_cart(cart, container.db, performed=performed)
 
 
 @router.post("/redo")
@@ -221,7 +234,7 @@ def redo_cart(
     cart_key = resolve_cart_key(request, user)
     cart = container.get_or_create_cart(cart_key)
     performed = cart.redo()
-    return _serialize_cart(cart, container.db, performed=performed)
+    return serialize_cart(cart, container.db, performed=performed)
 
 
 @router.post("/apply-coupon")
@@ -250,4 +263,4 @@ def apply_coupon(
         )
 
     cart.set_applied_coupon(coupon.code)
-    return _serialize_cart(cart, container.db)
+    return serialize_cart(cart, container.db)

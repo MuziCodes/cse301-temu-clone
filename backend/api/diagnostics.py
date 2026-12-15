@@ -72,7 +72,10 @@ def get_diagnostics_overview(
     }
     return {
         "lab8_adts": lab8_adts,
-        "lab7_concurrency": container.dispatcher.get_status(),
+        "lab7_concurrency": {
+            **container.dispatcher.get_status(),
+            "squad_coordinator": container.squad_coordinator.get_status(),
+        },
         "lab5_lab9_quality": _load_quality_summary(),
     }
 

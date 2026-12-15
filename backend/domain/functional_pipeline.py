@@ -45,6 +45,26 @@ class CouponRule:
 
 
 @dataclass(frozen=True)
+class SquadTierRule:
+    """Immutable wholesale discount tier unlocked at a buyer headcount."""
+
+    min_members: int
+    discount_pct: int
+    label: str
+
+
+DEFAULT_SQUAD_TIERS: tuple[SquadTierRule, ...] = (
+    SquadTierRule(min_members=3, discount_pct=15, label="Bronze Squad"),
+    SquadTierRule(min_members=5, discount_pct=25, label="Silver Squad"),
+    SquadTierRule(
+        min_members=10,
+        discount_pct=40,
+        label="Factory Wholesale",
+    ),
+)
+
+
+@dataclass(frozen=True)
 class CartLineSnapshot:
     """Immutable snapshot of a single shopping-cart line item."""
 
@@ -53,6 +73,7 @@ class CartLineSnapshot:
     original_cents: int
     unit_cents: int
     quantity: int
+    squad_savings_cents: int = 0
 
 
 @dataclass(frozen=True)
@@ -66,6 +87,7 @@ class PricingSummary:
     shipping_cents: int
     final_total_cents: int
     applied_coupon: str | None
+    squad_savings_cents: int = 0
 
 
 def compose(*funcs: Callable[[Any], Any]) -> Callable[[Any], Any]:
@@ -225,7 +247,18 @@ def compute_checkout_summary(
         ),
         0,
     )
-    flash_savings_cents = max(0, original_cents - subtotal_cents)
+    squad_savings_cents = reduce(
+        operator.add,
+        map(
+            lambda line: max(0, line.squad_savings_cents)
+            * max(0, line.quantity),
+            lines,
+        ),
+        0,
+    )
+    flash_savings_cents = max(
+        0, original_cents - subtotal_cents - squad_savings_cents
+    )
 
     coupon_discount_cents, coupon_free_shipping, applied_coupon = (
         _evaluate_coupon(subtotal_cents, coupon)
@@ -248,7 +281,45 @@ def compute_checkout_summary(
         shipping_cents=shipping_cents,
         final_total_cents=final_total_cents,
         applied_coupon=applied_coupon,
+        squad_savings_cents=squad_savings_cents,
     )
+
+
+def evaluate_squad_tier(
+    member_count: int,
+    tiers: Sequence[SquadTierRule] = DEFAULT_SQUAD_TIERS,
+) -> tuple[int, str | None, SquadTierRule | None]:
+    """Purely compute unlocked discount %, tier label, and next milestone."""
+    safe_count = max(0, member_count)
+    ordered = tuple(sorted(tiers, key=lambda tier: tier.min_members))
+    unlocked = tuple(
+        filter(lambda tier: safe_count >= tier.min_members, ordered)
+    )
+    upcoming = tuple(
+        filter(lambda tier: safe_count < tier.min_members, ordered)
+    )
+    best_tier = (
+        reduce(
+            lambda best, cur: (
+                cur if cur.discount_pct >= best.discount_pct else best
+            ),
+            unlocked,
+        )
+        if unlocked
+        else None
+    )
+    next_tier = upcoming[0] if upcoming else None
+    if best_tier is None:
+        return (0, None, next_tier)
+    return (best_tier.discount_pct, best_tier.label, next_tier)
+
+
+def apply_squad_discount_cents(base_cents: int, discount_pct: int) -> int:
+    """Pure integer-cent wholesale price after applying a squad tier %."""
+    clamped_base = max(1, base_cents)
+    clamped_pct = max(0, min(90, discount_pct))
+    discount = round(clamped_base * clamped_pct / 100)
+    return max(1, clamped_base - discount)
 
 
 def flatten_category_tree(

@@ -43,6 +43,13 @@ test_stream_lightning_deals_lazy_generator (test_functional_pipeline.TestCheckou
 test_compose_and_predicates (test_functional_pipeline.TestHigherOrderAndCatalogPipeline.test_compose_and_predicates) ... ok
 test_filter_and_rank_purity_and_modes (test_functional_pipeline.TestHigherOrderAndCatalogPipeline.test_filter_and_rank_purity_and_modes) ... ok
 test_frozen_dtos_raise_on_mutation (test_functional_pipeline.TestImmutableDTOs.test_frozen_dtos_raise_on_mutation) ... ok
+test_campaign_tier_progression_and_error_guards (test_group_buy_tdd.TestGroupBuyCampaignOOP.test_campaign_tier_progression_and_error_guards) ... ok
+test_expired_campaign_rejects_joins (test_group_buy_tdd.TestGroupBuyCampaignOOP.test_expired_campaign_rejects_joins) ... ok
+test_concurrent_joins_never_oversell_slots (test_group_buy_tdd.TestSquadConcurrencyBarrier.test_concurrent_joins_never_oversell_slots) ... ok
+test_create_custom_drop_and_diagnostics_telemetry (test_group_buy_tdd.TestSquadDropsApiIntegration.test_create_custom_drop_and_diagnostics_telemetry) ... ok
+test_seeded_drops_join_simulate_claim_and_checkout (test_group_buy_tdd.TestSquadDropsApiIntegration.test_seeded_drops_join_simulate_claim_and_checkout) ... ok
+test_apply_squad_discount_and_checkout_summary (test_group_buy_tdd.TestSquadFunctionalTierPricing.test_apply_squad_discount_and_checkout_summary) ... ok
+test_evaluate_squad_tier_thresholds (test_group_buy_tdd.TestSquadFunctionalTierPricing.test_evaluate_squad_tier_thresholds) ... ok
 test_add_item_validation_and_quantity_increment (test_shopping_cart_tdd.TestShoppingCartTDD.test_add_item_validation_and_quantity_increment) ... ok
 test_discount_and_coupon_code (test_shopping_cart_tdd.TestShoppingCartTDD.test_discount_and_coupon_code) ... ok
 test_merge_from_and_add_operator (test_shopping_cart_tdd.TestShoppingCartTDD.test_merge_from_and_add_operator) ... ok
@@ -50,6 +57,6 @@ test_remove_and_update_quantity (test_shopping_cart_tdd.TestShoppingCartTDD.test
 test_undo_redo_and_history_depth (test_shopping_cart_tdd.TestShoppingCartTDD.test_undo_redo_and_history_depth) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 8.701s
+Ran 57 tests in 9.163s
 
 OK

@@ -2,7 +2,7 @@
 
 **Course:** CSE-301 Software Construction and Development (Fall 2026)  
 **Project:** Temu Clone — Factory-Direct E-Commerce Platform  
-**Modules Covered:** `backend/domain/money.py`, `backend/domain/users.py`, `backend/domain/products.py`, `backend/domain/payment.py`, `backend/domain/orders.py`
+**Modules Covered:** `backend/domain/money.py`, `backend/domain/users.py`, `backend/domain/products.py`, `backend/domain/payment.py`, `backend/domain/orders.py`, `backend/domain/group_buy.py`
 
 ---
 
@@ -192,6 +192,39 @@ classDiagram
         +advance_status() str
     }
 
+    class SquadMember {
+        <<dataclass, frozen>>
+        +member_id: str
+        +display_name: str
+        +joined_at: int
+        +is_simulated: bool
+    }
+
+    class SquadDropSpec {
+        <<dataclass, frozen>>
+        +drop_id: str
+        +sku: str
+        +title: str
+        +manufacturer: str
+        +base_cents: int
+        +original_cents: int
+        +max_slots: int
+        +expires_epoch: int
+        +tiers: tuple~SquadTierRule, ...~
+    }
+
+    class GroupBuyCampaign {
+        -_spec: SquadDropSpec
+        -__base_price: Money
+        -__members: list~SquadMember~
+        -__lock: Lock
+        +member_count() int
+        +unlocked_tier() tuple
+        +unlocked_unit_price() Money
+        +join_member(member_id, display_name) SquadMember
+        +to_dict(viewer_id) dict~str, Any~
+    }
+
     AbstractUser <|-- BuyerUser : Inheritance
     AbstractUser <|-- ManufacturerAdminUser : Inheritance
     Product <|-- FlashDealProduct : Inheritance
@@ -211,6 +244,9 @@ classDiagram
     Product ..> ProductSpec : constructed from
     FlashDealProduct ..> FlashDealSpec : configured by
     Order ..> OrderSpec : constructed from
+    GroupBuyCampaign *-- Money : __base_price
+    GroupBuyCampaign *-- SquadMember : Composition (__members)
+    GroupBuyCampaign ..> SquadDropSpec : configured by
 ```
 
 ---
@@ -289,3 +325,13 @@ classDiagram
 | `Order.__init__` | `spec: OrderSpec` (`OrderSpec(order_id="ORD-100", ...)`) | Composition constructor | Copies `spec.lines` into private `list[OrderLineItem]`; validates non-empty lines and valid status | `None` |
 | `Order.lines` | *(none)* | Defensive observer | Returns `tuple(self._lines)` so internal list cannot be mutated externally | `tuple[OrderLineItem, ...]` |
 | `Order.advance_status` | *(none)* | State transition | Advances along `("QUEUED", "PROCESSING", "PACKED", "SHIPPED", "DELIVERED")`; raises `ValueError` after `"DELIVERED"` | `str` (`"PROCESSING"`) |
+
+### 3.6 `GroupBuyCampaign`, `SquadDropSpec`, `SquadMember` (`backend/domain/group_buy.py` — Signature Twist)
+
+| Class & Method | Parameter -> Datatype (with example) | Format | Method-Specific Implementation (with example) | Return Type (with example) |
+| :--- | :--- | :--- | :--- | :--- |
+| `GroupBuyCampaign.__init__` | `spec: SquadDropSpec`, `initial_members: tuple[SquadMember, ...]` | Encapsulated campaign | Validates `max_slots >= 3`, `base_cents > 0`; stores private `__base_price`, `__members`, and `__lock` | `None` |
+| `GroupBuyCampaign.unlocked_tier` | *(none)* | Delegates to Lab 4 FP | Calls `evaluate_squad_tier(member_count, tiers)` returning `(40, "Factory Wholesale", None)` at 10 buyers | `tuple[int, str \| None, SquadTierRule \| None]` |
+| `GroupBuyCampaign.unlocked_unit_price` | *(none)* | Wholesale price calc | Applies tier % to `__base_price` via `apply_squad_discount_cents` (`799 -> Money(479)` at `-40%`) | `Money` (`Money(479)`) |
+| `GroupBuyCampaign.join_member` | `member_id: str`, `display_name: str` | Thread-safe mutator | Acquires `__lock`, checks expiry/duplicate/capacity (raising `SquadDropError`), appends `SquadMember` | `SquadMember` |
+| `GroupBuyCampaign.to_dict` | `viewer_id: str \| None` | API serializer | Serializes roster, tier cards, unlocked unit cents, savings, and `viewer_joined` flag | `dict[str, Any]` |

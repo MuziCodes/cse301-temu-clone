@@ -2,6 +2,7 @@ import { initAdminPortal } from "./admin.js";
 import { api, getOrCreateSessionId, getStoredToken, setStoredToken } from "./api.js";
 import { initCartAndCheckout, refreshCart } from "./cart_checkout.js";
 import { initMonitor } from "./monitor.js";
+import { initSquadDrops, refreshSquadDrops } from "./squad_drops.js";
 import {
   closeModal,
   emit,
@@ -178,12 +179,14 @@ async function bootstrap() {
   initCartAndCheckout();
   initAdminPortal();
   initMonitor();
+  initSquadDrops();
 
   await restoreSession();
   await Promise.all([
     loadInitialStorefront(),
     refreshCart(),
     refreshCouponVault(),
+    refreshSquadDrops(),
   ]);
   if (state.user) {
     emit("auth:changed", state.user);

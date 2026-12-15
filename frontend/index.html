@@ -54,6 +54,11 @@
       </form>
 
       <nav class="header-nav-actions" aria-label="Marketplace tools">
+        <button id="open-squad-btn" type="button" class="btn btn-sm btn-squad-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Squad Drops
+          <span id="squad-nav-badge" class="badge-count tabular">0</span>
+        </button>
         <button id="open-wheel-btn" type="button" class="btn btn-sm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12l-7.5 4.5"/></svg>
           Spin Wheel
@@ -84,9 +89,10 @@
     <section class="hero-banner" aria-label="Promotional highlights">
       <div class="hero-copy">
         <h1>Factory-Direct Essentials, Priced Without the Middleman</h1>
-        <p>Browse 48 curated products across 8 categories, stack Lightning Deals with Spin-the-Wheel coupons, and test live undo/redo, checkout recovery, and multiprocessing analytics.</p>
+        <p>Browse 48 curated products across 8 categories, team up in <strong>Group-Buy Factory Drops</strong> to unlock up to 40% wholesale tiers, stack Spin-the-Wheel coupons, and inspect live SCD engineering telemetry.</p>
         <div class="hero-cta-row">
           <button id="hero-spin-btn" type="button" class="btn btn-hero-cta">Spin &amp; Win Up to 30% OFF</button>
+          <button id="hero-squad-btn" type="button" class="btn btn-ghost-light">Join Squad Drops (Up to 40% OFF)</button>
           <a href="#catalog-section" class="btn btn-ghost-light">Browse All Deals</a>
         </div>
       </div>
@@ -108,6 +114,19 @@
         </div>
       </div>
       <div id="lightning-strip" class="h-strip" aria-live="polite"></div>
+    </section>
+
+    <!-- Group-Buy Factory Drops ("Squad Deals" Signature Twist) -->
+    <section id="squad-drops-section" class="section-card squad-highlight-section" aria-labelledby="squad-strip-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 id="squad-strip-heading" class="section-title">Group-Buy Factory Drops</h2>
+          <span class="status-chip factory">Signature Twist · Squad Wholesale</span>
+          <span id="squad-count-chip" class="status-chip orange tabular">Loading squads...</span>
+        </div>
+        <span class="form-hint tabular">3 buyers = -15% · 5 buyers = -25% · 10 buyers = -40%</span>
+      </div>
+      <div id="squad-drops-strip" class="squad-strip" aria-live="polite"></div>
     </section>
 
     <!-- Category Pills, Filters & 5-Column Catalog Grid -->
@@ -524,6 +543,40 @@
             </table>
           </div>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Group-Buy Factory Drops ("Squad Deals") Dialog -->
+  <dialog id="squad-dialog" class="app-dialog wide" closedby="any" aria-labelledby="squad-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="squad-heading">Group-Buy Factory Drops (Squad Deals Room)</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="squad-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div id="squad-room-selector" class="tabs-row" role="group" aria-label="Active Factory Squad Drops"></div>
+        <div id="squad-room-detail" aria-live="polite"></div>
+        <hr style="border:0; border-top:1px solid var(--border); margin:18px 0;">
+        <h3 style="margin:0 0 8px; font-size:1rem;">Launch a New Factory Squad Drop</h3>
+        <form id="squad-create-form" class="form-grid" novalidate>
+          <div class="form-field">
+            <label for="squad-create-sku">Select Catalog Product</label>
+            <select id="squad-create-sku" required></select>
+          </div>
+          <div class="form-field">
+            <label for="squad-create-slots">Max Squad Slots</label>
+            <select id="squad-create-slots" required>
+              <option value="10" selected>10 Buyers (Unlocks 40% Wholesale)</option>
+              <option value="5">5 Buyers (Unlocks 25% Silver Squad)</option>
+              <option value="15">15 Buyers (Extended Wholesale Room)</option>
+            </select>
+          </div>
+          <div class="form-field full" style="flex-direction:row; align-items:center; gap:10px;">
+            <button type="submit" class="btn btn-primary">Launch New Squad Drop</button>
+            <span class="form-hint">You join automatically as Member #1 with thread-safe RLock slot reservation.</span>
+          </div>
+        </form>
       </div>
     </div>
   </dialog>

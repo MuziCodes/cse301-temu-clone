@@ -211,6 +211,15 @@ SQLite WAL DB (data/temu_clone.db)     JSON Checkpoints (data/checkpoints/)
   3. Switch to **Lab 8** tab, click `#refresh-adts-btn`, and inspect live `Stack` undo/redo depth, `OrderQueue` snapshot, and `SparseMatrix` CSR/density metrics.
   4. Switch to **Quality Gates** tab and confirm all 5 automated gates pass (`unittest` OK, `flake8` 0, `pylint >= 9.50`, `mypy` 0, `bandit` 0 Medium/High).
 
+### TEST #4 (Signature Twist — Group-Buy Factory Drops / "Squad Deals")
+- **Objective:** Verify the signature twist feature enabling buyers to team up in live Factory Squad Drops, unlock tiered wholesale discounts (`3 -> -15%`, `5 -> -25%`, `10 -> -40%`), prevent slot overselling under concurrent threads, and lock wholesale pricing into the Shopping Cart.
+- **Users:** Demo Buyer (`buyer@temu-demo.local`) & CSE-301 Instructor.
+- **Tasks:**
+  1. Open `#open-squad-btn` (or click a card in `#squad-drops-section`) to enter `#squad-dialog`.
+  2. Click `#squad-join-btn` to reserve a thread-safe slot (verifying duplicate joins return HTTP `409` `SQUAD_DROP_ERROR`).
+  3. Click `#squad-sim-wave-btn` to spawn a Lab 7 daemon thread simulating teammates joining live, watching the native `<progress>` bar fill to `10/10` and unlocking `-40% Factory Wholesale`.
+  4. Click `#squad-claim-cart-btn` to add the locked wholesale item into `#cart-drawer` showing `Squad Wholesale Savings` in Lab 4's `PricingSummary` and full Lab 8 Undo/Redo support.
+
 ---
 
 ## Sign-Offs
@@ -237,4 +246,4 @@ SQLite WAL DB (data/temu_clone.db)     JSON Checkpoints (data/checkpoints/)
 | `Application by Code generator or AI.pdf` (v1.0) | Course project rubric & Application #29 ("Temu") assignment specification | `../Application by Code generator or AI.pdf` |
 | `Lab02_Planning_Docs.md` (v1.0) | Team Charter, Progress Report, Gantt Schedule, and 10-Item Risk Register | `docs/Lab02_Planning_Docs.md` |
 | `Lab03_UML_Class_Diagram.md` (v1.0) | Mermaid UML class diagram and Lab 3 parameter/return-type tables | `docs/Lab03_UML_Class_Diagram.md` |
-| `PROMPT_ENGINEERING_REPORT.md` (v1.0) | 8-Phase AI Prompt Engineering Report with quality reports & screenshots | `docs/PROMPT_ENGINEERING_REPORT.md` |
+| `PROMPT_ENGINEERING_REPORT.md` (v1.1) | 9-Phase AI Prompt Engineering Report (including Group-Buy Factory Drops twist) with quality reports & screenshots | `docs/PROMPT_ENGINEERING_REPORT.md` |

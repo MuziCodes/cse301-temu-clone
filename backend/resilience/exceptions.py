@@ -103,3 +103,10 @@ class CheckpointError(TemuAppError):
 
     default_code = "CHECKPOINT_ERROR"
     default_status_code = 500
+
+
+class SquadDropError(TemuAppError):
+    """Raised when a Group-Buy Squad Drop invariant or slot lock fails."""
+
+    default_code = "SQUAD_DROP_ERROR"
+    default_status_code = 409

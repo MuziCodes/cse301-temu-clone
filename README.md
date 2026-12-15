@@ -1,6 +1,6 @@
 # Temu Direct — Offline-Resilient Temu Clone (CSE-301 Application #29)
 
-A full-stack, 100% offline-resilient clone of **Temu** (*"A rapidly growing e-commerce app offering deeply discounted consumer goods directly from manufacturers"*) built for **CSE-301 Software Construction & Development (Fall 2026)** at UIT University.
+A full-stack, 100% offline-resilient clone of **Temu** (*"A rapidly growing e-commerce app offering deeply discounted consumer goods directly from manufacturers"*)—enhanced with an original signature twist, **Group-Buy Factory Drops ("Squad Deals")**—built for **CSE-301 Software Construction & Development (Fall 2026)** at UIT University.
 
 Designed for zero-failure live classroom evaluation: **zero Node.js build steps**, **zero external CDN dependencies**, auto-seeded SQLite persistence, and a built-in **SCD System Monitor** demonstrating Labs 3–9 live inside the web interface.
 
@@ -18,9 +18,10 @@ Designed for zero-failure live classroom evaluation: **zero Node.js build steps*
 | **Lab 6** | Fault Tolerance & Recovery | `backend/resilience/` (`TemuAppError` hierarchy, `execute_with_retry()`, 3-file atomic JSON checkpoint batch settlement) |
 | **Lab 7** | Concurrency & IPC | `backend/concurrency/` (`OrderDispatcher` daemon threads + `spawn` multiprocessing catalog scoring & `200,000` shared IPC counter benchmark) |
 | **Lab 8** | Custom ADTs | `backend/adt/` (Two-Stack `CartUndoRedoManager`, thread-safe FIFO `OrderQueue`, COO/CSR `SparseMatrix` cosine-similarity recommendations) |
-| **Lab 9** | TDD & `unittest` Suite | `tests/` — 50 automated unit and FastAPI integration tests (`100%` passing) |
-| **Lab 10** | AI-Driven GUI | `frontend/` (Pure HTML5 / CSS3 / Vanilla ES Modules, native `<dialog>` modals, local SVG artwork) + `docs/screenshots/*.png` |
-| **Lab 11** | Git & GitHub Workflow | 8 semantic feature branches merged via `--no-ff` into `main` + annotated tag `v1.0.0` |
+| **Lab 9** | TDD & `unittest` Suite | `tests/` — 57 automated unit, concurrency stress, and FastAPI integration tests (`100%` passing) |
+| **Lab 10** | AI-Driven GUI | `frontend/` (Pure HTML5 / CSS3 / Vanilla ES Modules, native `<dialog>` modals, native `<progress>` tier bars, local SVG artwork) + `docs/screenshots/*.png` |
+| **Lab 11** | Git & GitHub Workflow | 9 semantic feature branches merged via `--no-ff` into `main` + annotated tags `v1.0.0` & `v1.1.0` |
+| **Twist** | Group-Buy Factory Drops ("Squad Deals") | `backend/domain/group_buy.py`, `backend/db/group_buy_repo.py`, `backend/concurrency/squad_simulator.py`, `backend/api/group_buy.py`, `frontend/js/squad_drops.js` (live tiered crowd-pricing: `3 -> -15%`, `5 -> -25%`, `10 -> -40% Wholesale`, per-drop `RLock`, Lab 7 wave simulator, direct Cart wholesale lock) |
 
 ---
 
@@ -69,7 +70,11 @@ Follow this 5-minute sequence during evaluation:
 1. **Storefront & Lab 4 Functional Filtering (Lab 10 & Lab 4):**
    - Point out zero external requests (local SVGs under `frontend/assets/products/`), the 5-column responsive grid, and the ticking **Lightning Deals** countdown strip.
    - Use the search bar, category pills, max-price slider, **Flash Deals Only** toggle, and sort selector (evaluated cleanly through `filter_and_rank_catalog()`).
-2. **Gamified Coupon Vault & CSPRNG (Lab 6 Security / Bandit):**
+2. **Signature Twist — Group-Buy Factory Drops ("Squad Deals") (Labs 3, 4, 6, 7 & 10):**
+   - Click **Demo Buyer ($500)** -> click **Squad Drops** in the sticky header (or scroll to the **Group-Buy Factory Drops** showcase strip).
+   - Select a live drop (e.g., `SQD-MAGSAFE-03` at `7/10`), click **Join This Squad** (thread-safe per-drop `RLock` slot lock), then click **Simulate 3 Buyers Joining (Lab 7 Thread)** to watch teammates arrive live, filling the native `<progress>` bar to `10/10` and unlocking **-40% Factory Wholesale**.
+   - Click **Claim Squad Price to Cart** to lock the wholesale rate straight into the Cart Drawer showing **Squad Wholesale Savings** alongside Lab 8 Undo/Redo.
+3. **Gamified Coupon Vault & CSPRNG (Lab 6 Security / Bandit):**
    - Click **Demo Buyer ($500)** -> click **Spin Wheel** -> click **Spin the Wheel**.
    - Explain that prize selection uses `secrets.randbelow` (zero `import random`) and persists the coupon server-side. Click **Apply Won Coupon to Cart**.
 3. **Cart Variants & Lab 8 Two-Stack Undo/Redo:**
@@ -146,7 +151,7 @@ temu-clone/
 
 ## Lab 11 GitHub Push Instructions
 
-This repository is structured with 8 semantic feature branches merged via `--no-ff` into `main` and tagged `v1.0.0`. To publish to a new GitHub repository:
+This repository is structured with 9 semantic feature branches merged via `--no-ff` into `main` and tagged `v1.0.0` / `v1.1.0`. To publish to a new GitHub repository:
 
 ```bash
 cd temu-clone
