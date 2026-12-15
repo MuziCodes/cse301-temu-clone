@@ -1,0 +1,17 @@
+[MASTER]
+ignore=.venv,__pycache__
+jobs=1
+
+[FORMAT]
+max-line-length=79
+
+[MESSAGES CONTROL]
+disable=too-few-public-methods
+
+[DESIGN]
+max-args=8
+max-positional-arguments=8
+max-attributes=14
+max-locals=18
+max-branches=14
+max-statements=55
