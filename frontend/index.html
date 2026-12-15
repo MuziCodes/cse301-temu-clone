@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temu Direct: Factory-Direct Marketplace</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <!-- Top Promo & Quick Demo Access Ribbon -->
+  <div class="promo-ribbon">
+    <div class="container promo-ribbon-inner">
+      <div class="promo-perks">
+        <span class="promo-perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <strong>Free Shipping</strong> on orders $25+
+        </span>
+        <span class="promo-perk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Factory-Direct Price Protection
+        </span>
+      </div>
+      <div class="promo-actions">
+        <span id="user-badge" class="user-status-pill" aria-live="polite">Guest Session</span>
+        <button id="demo-buyer-btn" type="button" class="btn btn-sm btn-ghost-light">Demo Buyer ($500)</button>
+        <button id="demo-admin-btn" type="button" class="btn btn-sm btn-ghost-light">Demo Admin</button>
+        <button id="open-auth-btn" type="button" class="btn btn-sm btn-ghost-light">Sign In</button>
+        <button id="logout-btn" type="button" class="btn btn-sm btn-ghost-light" hidden>Sign Out</button>
+        <button id="open-monitor-btn" type="button" class="btn btn-sm btn-primary">SCD System Monitor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Marketplace Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand-mark" aria-label="Temu Direct home">
+        <span class="brand-badge" aria-hidden="true">TD</span>
+        <span>
+          Temu Direct
+          <span class="brand-sub">Factory-to-Door Marketplace</span>
+        </span>
+      </a>
+
+      <form id="search-form" class="search-bar" role="search">
+        <label for="search-input" class="visually-hidden">Search products, factories, or SKUs</label>
+        <input id="search-input" type="search" placeholder="Search wireless earbuds, GaN chargers, desk mats..." autocomplete="off">
+        <button type="submit" class="search-submit-btn" aria-label="Search catalog">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </form>
+
+      <nav class="header-nav-actions" aria-label="Marketplace tools">
+        <button id="open-wheel-btn" type="button" class="btn btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12l-7.5 4.5"/></svg>
+          Spin Wheel
+        </button>
+        <button id="open-wishlist-btn" type="button" class="btn btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          Wishlist
+        </button>
+        <button id="open-orders-btn" type="button" class="btn btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+          Orders
+        </button>
+        <button id="open-admin-btn" type="button" class="btn btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-6h6v6"/></svg>
+          Factory Portal
+        </button>
+        <button id="open-cart-btn" type="button" class="btn btn-primary btn-sm" aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H7"/></svg>
+          Cart
+          <span id="cart-badge" class="badge-count tabular">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Showcase -->
+    <section class="hero-banner" aria-label="Promotional highlights">
+      <div class="hero-copy">
+        <h1>Factory-Direct Essentials, Priced Without the Middleman</h1>
+        <p>Browse 48 curated products across 8 categories, stack Lightning Deals with Spin-the-Wheel coupons, and test live undo/redo, checkout recovery, and multiprocessing analytics.</p>
+        <div class="hero-cta-row">
+          <button id="hero-spin-btn" type="button" class="btn btn-hero-cta">Spin &amp; Win Up to 30% OFF</button>
+          <a href="#catalog-section" class="btn btn-ghost-light">Browse All Deals</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/assets/products/hero.svg" alt="Lightning deals, factory-direct savings, and prize wheel showcase" width="640" height="340">
+      </div>
+    </section>
+
+    <!-- Lightning Deals Strip -->
+    <section class="section-card" aria-labelledby="lightning-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 id="lightning-heading" class="section-title">Lightning Deals</h2>
+          <span class="status-chip flash">Limited Flash Drop</span>
+        </div>
+        <div class="countdown-chip tabular" aria-label="Flash deal countdown">
+          <span>Ends in</span>
+          <span id="lightning-countdown">04:59:59</span>
+        </div>
+      </div>
+      <div id="lightning-strip" class="h-strip" aria-live="polite"></div>
+    </section>
+
+    <!-- Category Pills, Filters & 5-Column Catalog Grid -->
+    <section id="catalog-section" class="section-card" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 id="catalog-heading" class="section-title">Factory-Direct Catalog</h2>
+          <span id="catalog-count-chip" class="status-chip factory tabular">Loading...</span>
+        </div>
+      </div>
+
+      <div id="category-pills" class="category-pills" role="group" aria-label="Filter by category"></div>
+
+      <div class="filter-toolbar">
+        <div class="filter-controls">
+          <label class="filter-field" for="max-price-range">
+            <span>Max Price:</span>
+            <input id="max-price-range" type="range" min="500" max="10000" step="250" value="10000">
+            <span id="max-price-label" class="tabular">All ($100+)</span>
+          </label>
+          <label class="filter-field" for="flash-only-toggle">
+            <input id="flash-only-toggle" type="checkbox">
+            <span>Lightning Deals Only</span>
+          </label>
+        </div>
+        <label class="filter-field" for="sort-select">
+          <span>Sort:</span>
+          <select id="sort-select">
+            <option value="best_selling">Best Selling</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- SparseMatrix Recommendations Strip -->
+    <section class="section-card" aria-labelledby="rec-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 id="rec-heading" class="section-title">Recommended For You</h2>
+          <span id="rec-matrix-badge" class="status-chip orange tabular">SparseMatrix CF</span>
+        </div>
+      </div>
+      <div id="recommended-strip" class="h-strip" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Temu Direct: CSE-301 Software Construction &amp; Development Offline Marketplace</span>
+      <span class="mono">SQLite WAL · FastAPI · Lab 3–11 Architecture</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail & Reviews Dialog -->
+  <dialog id="product-dialog" class="app-dialog wide" closedby="any" aria-labelledby="pd-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="pd-title">Product Details</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="product-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="pd-grid">
+          <div class="pd-artwork">
+            <img id="pd-image" src="/assets/products/electronics.svg" alt="">
+          </div>
+          <div>
+            <div id="pd-badges" class="promo-perks" style="margin-bottom:8px;"></div>
+            <p id="pd-manufacturer" class="factory-tag" style="margin:0 0 6px;"></p>
+            <div id="pd-price-row" class="product-price-row" style="margin-bottom:8px;"></div>
+            <p id="pd-description" style="margin:0 0 12px; color:var(--ink-secondary);"></p>
+            <p id="pd-stock-line" class="form-hint tabular" style="margin:0 0 8px;"></p>
+            <div>
+              <strong style="font-size:0.85rem;">Select Variant</strong>
+              <div id="pd-variants" class="variant-row"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="qty-stepper" aria-label="Quantity selector">
+                <button id="pd-qty-minus" type="button" aria-label="Decrease quantity">-</button>
+                <span id="pd-qty-value" class="tabular">1</span>
+                <button id="pd-qty-plus" type="button" aria-label="Increase quantity">+</button>
+              </div>
+              <button id="pd-add-cart-btn" type="button" class="btn btn-primary">Add to Cart</button>
+              <button id="pd-wishlist-btn" type="button" class="btn">Save to Wishlist</button>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;">
+
+        <div class="form-grid" style="align-items:start;">
+          <div>
+            <h3 style="margin:0 0 8px; font-size:1rem;">Customer Reviews</h3>
+            <div id="pd-reviews-list" class="reviews-list"></div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; font-size:1rem;">Write a Review</h3>
+            <form id="pd-review-form" class="form-grid" novalidate>
+              <div class="form-field full">
+                <label for="pd-review-rating">Rating</label>
+                <select id="pd-review-rating" required>
+                  <option value="5">5: Outstanding</option>
+                  <option value="4">4: Solid Quality</option>
+                  <option value="3">3: Good Value</option>
+                  <option value="2">2: Fair</option>
+                  <option value="1">1: Poor</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="pd-review-comment">Comment</label>
+                <span id="pd-review-hint" class="form-hint">Share build quality, shipping speed, or fit notes.</span>
+                <textarea id="pd-review-comment" rows="3" required minlength="2" aria-describedby="pd-review-hint" data-error="pd-review-error"></textarea>
+                <div id="pd-review-error" class="error-msg">Error: Please enter at least 2 characters for your review.</div>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-dark">Submit Review</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Spin-the-Wheel Coupon Dialog -->
+  <dialog id="wheel-dialog" class="app-dialog wide" closedby="any" aria-labelledby="wheel-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="wheel-heading">Spin &amp; Win Promotional Coupon Vault</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="wheel-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="wheel-layout">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheel-canvas" width="290" height="290" aria-label="Coupon prize wheel"></canvas>
+          </div>
+          <div>
+            <p style="margin-top:0; color:var(--ink-secondary);">Spin using the server CSPRNG (<span class="mono">secrets.randbelow</span>) to unlock instant savings for your cart.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <button id="spin-wheel-btn" type="button" class="btn btn-primary">Spin the Wheel</button>
+              <button id="apply-won-coupon-btn" type="button" class="btn btn-dark" disabled>Apply Won Coupon to Cart</button>
+            </div>
+            <div id="wheel-result-banner" class="empty-state" style="padding:12px; text-align:left;" aria-live="polite">Sign in (or click Demo Buyer) and spin to claim a coupon.</div>
+            <h3 style="margin:14px 0 8px; font-size:0.95rem;">Your Won Coupons</h3>
+            <div id="user-coupons-list" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Right-Side Slide-In Cart Drawer -->
+  <dialog id="cart-drawer" class="cart-drawer" closedby="any" aria-labelledby="cart-drawer-title">
+    <div class="drawer-shell">
+      <div class="dialog-head">
+        <h2 id="cart-drawer-title">Shopping Cart</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="cart-drawer">Close</button>
+      </div>
+      <div class="cart-history-bar">
+        <div style="display:flex; gap:6px;">
+          <button id="cart-undo-btn" type="button" class="btn btn-sm" disabled>Undo</button>
+          <button id="cart-redo-btn" type="button" class="btn btn-sm" disabled>Redo</button>
+        </div>
+        <span id="cart-history-badge" class="status-chip orange tabular">Undo: 0 | Redo: 0</span>
+      </div>
+      <div id="cart-items-list" class="drawer-body" aria-live="polite"></div>
+      <div class="drawer-footer">
+        <div style="display:flex; gap:8px;">
+          <label for="cart-coupon-input" class="visually-hidden">Promo coupon code</label>
+          <input id="cart-coupon-input" type="text" placeholder="Coupon code (e.g. TEMU10)" style="flex:1; min-width:0; padding:7px 10px; border:1px solid var(--border-strong); border-radius:var(--radius-sm);">
+          <button id="cart-apply-coupon-btn" type="button" class="btn btn-dark btn-sm">Apply</button>
+        </div>
+        <div id="cart-quick-coupons" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        <div id="cart-pricing-breakdown" class="pricing-lines tabular"></div>
+        <button id="open-checkout-btn" type="button" class="btn btn-primary" disabled>Proceed to Checkout</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Checkout Dialog -->
+  <dialog id="checkout-dialog" class="app-dialog" closedby="any" aria-labelledby="checkout-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="checkout-heading">Checkout &amp; Payment</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="checkout-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <form id="checkout-form" class="form-grid" novalidate>
+          <div class="form-field full">
+            <label for="chk-full-name">Recipient Full Name</label>
+            <input id="chk-full-name" type="text" required minlength="2" autocomplete="name" value="Demo Buyer" data-error="chk-name-err">
+            <div id="chk-name-err" class="error-msg">Error: Enter recipient full name.</div>
+          </div>
+          <div class="form-field full">
+            <label for="chk-line1">Street Address</label>
+            <input id="chk-line1" type="text" required minlength="3" autocomplete="street-address" value="742 Evergreen Terrace" data-error="chk-line1-err">
+            <div id="chk-line1-err" class="error-msg">Error: Enter a street address.</div>
+          </div>
+          <div class="form-field">
+            <label for="chk-city">City</label>
+            <input id="chk-city" type="text" required minlength="2" autocomplete="address-level2" value="Islamabad" data-error="chk-city-err">
+            <div id="chk-city-err" class="error-msg">Error: Enter a city name.</div>
+          </div>
+          <div class="form-field">
+            <label for="chk-postal">Postal Code</label>
+            <input id="chk-postal" type="text" required minlength="3" autocomplete="postal-code" value="44000" data-error="chk-postal-err">
+            <div id="chk-postal-err" class="error-msg">Error: Enter a postal code.</div>
+          </div>
+          <div class="form-field full">
+            <label for="chk-payment-method">Payment Method</label>
+            <select id="chk-payment-method" required>
+              <option value="wallet">Temu Wallet (Instant Atomic Debit)</option>
+              <option value="card">Credit / Debit Card (Luhn Verified)</option>
+              <option value="cod">Cash on Delivery (+$1.99 COD Fee)</option>
+            </select>
+          </div>
+          <div id="chk-card-wrap" class="form-field full" hidden>
+            <label for="chk-card-number">Card Number (Luhn Valid)</label>
+            <span id="chk-card-hint" class="form-hint">Test Luhn card e.g. 4242424242424242</span>
+            <input id="chk-card-number" type="text" inputmode="numeric" autocomplete="cc-number" aria-describedby="chk-card-hint" placeholder="4242424242424242">
+          </div>
+          <div class="form-field full">
+            <div id="checkout-summary-box" class="metric-tile tabular"></div>
+          </div>
+          <div class="form-field full" style="flex-direction:row; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn" data-close-dialog="checkout-dialog">Cancel</button>
+            <button id="place-order-btn" type="submit" class="btn btn-primary">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Buyer Orders Dialog -->
+  <dialog id="orders-dialog" class="app-dialog wide" closedby="any" aria-labelledby="orders-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="orders-heading">Your Orders &amp; Live Fulfillment</h2>
+        <div style="display:flex; gap:8px;">
+          <button id="refresh-orders-btn" type="button" class="btn btn-sm">Refresh</button>
+          <button type="button" class="btn btn-sm" data-close-dialog="orders-dialog">Close</button>
+        </div>
+      </div>
+      <div id="orders-list" class="dialog-body" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Wishlist Dialog -->
+  <dialog id="wishlist-dialog" class="app-dialog wide" closedby="any" aria-labelledby="wishlist-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="wishlist-heading">Saved Wishlist</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="wishlist-dialog">Close</button>
+      </div>
+      <div id="wishlist-list" class="dialog-body" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Auth Sign-In / Register Dialog -->
+  <dialog id="auth-dialog" class="app-dialog" closedby="any" aria-labelledby="auth-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="auth-heading">Sign In or Create Buyer Account</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="auth-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="tabs-row">
+          <button id="auth-tab-login" type="button" class="pill" aria-pressed="true">Sign In</button>
+          <button id="auth-tab-register" type="button" class="pill" aria-pressed="false">Create Account</button>
+        </div>
+        <form id="login-form" class="form-grid" novalidate>
+          <div class="form-field full">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="buyer@temu-demo.local" data-error="login-email-err">
+            <div id="login-email-err" class="error-msg">Error: Enter a valid email address.</div>
+          </div>
+          <div class="form-field full">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" data-error="login-pass-err">
+            <div id="login-pass-err" class="error-msg">Error: Enter your password.</div>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary">Sign In</button>
+          </div>
+        </form>
+        <form id="register-form" class="form-grid" hidden novalidate>
+          <div class="form-field full">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" required minlength="2" autocomplete="name" data-error="reg-name-err">
+            <div id="reg-name-err" class="error-msg">Error: Enter your full name.</div>
+          </div>
+          <div class="form-field full">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" type="email" required autocomplete="email" data-error="reg-email-err">
+            <div id="reg-email-err" class="error-msg">Error: Enter a valid email address.</div>
+          </div>
+          <div class="form-field full">
+            <label for="reg-password">Password</label>
+            <span id="reg-pass-hint" class="form-hint">Minimum 6 characters.</span>
+            <input id="reg-password" type="password" required minlength="6" autocomplete="new-password" aria-describedby="reg-pass-hint" data-error="reg-pass-err">
+            <div id="reg-pass-err" class="error-msg">Error: Password must be at least 6 characters.</div>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary">Create Buyer Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Manufacturer / Admin Portal Dialog -->
+  <dialog id="admin-dialog" class="app-dialog wide" closedby="any" aria-labelledby="admin-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="admin-heading">Manufacturer &amp; Operations Portal (Admin RBAC)</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="admin-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div id="admin-guard-banner" class="empty-state" hidden>
+          <p style="margin-top:0;">Manufacturer admin privileges are required to manage catalog SKUs or advance orders.</p>
+          <button id="admin-quick-login-btn" type="button" class="btn btn-primary">Sign In as Demo Admin</button>
+        </div>
+
+        <div id="admin-portal-content">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Add / Edit Catalog Product</h3>
+          <form id="admin-product-form" class="form-grid" novalidate style="margin-bottom:18px;">
+            <div class="form-field">
+              <label for="adm-sku">SKU</label>
+              <input id="adm-sku" type="text" required placeholder="SKU-9001">
+            </div>
+            <div class="form-field">
+              <label for="adm-title">Title</label>
+              <input id="adm-title" type="text" required placeholder="Precision USB-C Solder Pen">
+            </div>
+            <div class="form-field full">
+              <label for="adm-desc">Description</label>
+              <input id="adm-desc" type="text" required placeholder="Compact factory-direct ceramic heating core tool.">
+            </div>
+            <div class="form-field">
+              <label for="adm-category">Category</label>
+              <select id="adm-category" required>
+                <option value="electronics">electronics</option>
+                <option value="home-kitchen">home-kitchen</option>
+                <option value="fashion">fashion</option>
+                <option value="beauty">beauty</option>
+                <option value="tools">tools</option>
+                <option value="sports">sports</option>
+                <option value="toys">toys</option>
+                <option value="office">office</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="adm-manufacturer">Manufacturer</label>
+              <input id="adm-manufacturer" type="text" required value="Shenzhen Direct Manufacturing Co.">
+            </div>
+            <div class="form-field">
+              <label for="adm-orig-cents">Original Price (cents)</label>
+              <input id="adm-orig-cents" type="number" min="100" required value="2999">
+            </div>
+            <div class="form-field">
+              <label for="adm-base-cents">Sale Price (cents)</label>
+              <input id="adm-base-cents" type="number" min="50" required value="1499">
+            </div>
+            <div class="form-field">
+              <label for="adm-stock">Stock Units</label>
+              <input id="adm-stock" type="number" min="0" required value="80">
+            </div>
+            <div class="form-field">
+              <label for="adm-flash-pct">Flash Discount % (0 = standard)</label>
+              <input id="adm-flash-pct" type="number" min="0" max="90" step="1" value="0">
+            </div>
+            <div class="form-field full" style="flex-direction:row; align-items:center; gap:10px;">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+              <button id="admin-reset-form-btn" type="button" class="btn">Clear Form</button>
+            </div>
+          </form>
+
+          <h3 style="margin:0 0 8px; font-size:1rem;">Order Fulfillment Queue</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table id="admin-orders-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Status</th>
+                  <th>Payment</th>
+                  <th>Total</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:0 0 8px; font-size:1rem;">Catalog SKUs</h3>
+          <div class="table-wrap">
+            <table id="admin-products-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SCD System Monitor Dialog (Labs 5, 6, 7, 8, 9) -->
+  <dialog id="monitor-dialog" class="app-dialog wide" closedby="any" aria-labelledby="monitor-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="monitor-heading">SCD System Monitor (Labs 5, 6, 7, 8 &amp; 9 Diagnostics)</h2>
+        <button type="button" class="btn btn-sm" data-close-dialog="monitor-dialog">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="tabs-row" role="tablist" aria-label="SCD diagnostics tabs">
+          <button type="button" class="pill" data-monitor-tab="lab6" aria-pressed="true">Lab 6 Fault Recovery</button>
+          <button type="button" class="pill" data-monitor-tab="lab7" aria-pressed="false">Lab 7 Concurrency</button>
+          <button type="button" class="pill" data-monitor-tab="lab8" aria-pressed="false">Lab 8 Custom ADTs</button>
+          <button type="button" class="pill" data-monitor-tab="quality" aria-pressed="false">Lab 5 &amp; 9 Quality</button>
+        </div>
+
+        <section id="monitor-panel-lab6">
+          <div style="display:flex; align-items:end; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div class="form-field" style="width:180px;">
+              <label for="fault-index-input">Inject Failure at Index</label>
+              <input id="fault-index-input" type="number" min="0" max="19" value="7">
+            </div>
+            <button id="run-fault-demo-btn" type="button" class="btn btn-primary">Run Batch Fault-Recovery Demo</button>
+          </div>
+          <div id="fault-demo-output" aria-live="polite">
+            <div class="empty-state">Trigger a 20-order batch settlement run to observe atomic checkpointing and zero-duplicate recovery.</div>
+          </div>
+        </section>
+
+        <section id="monitor-panel-lab7" hidden>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button id="run-benchmark-btn" type="button" class="btn btn-primary">Run Thread vs Spawn Benchmark &amp; 200k IPC Counter</button>
+          </div>
+          <div id="benchmark-output" aria-live="polite">
+            <div class="empty-state">Run the benchmark to compare 2 Python threads vs 2 spawned processes and verify the 200,000 shared IPC counter.</div>
+          </div>
+        </section>
+
+        <section id="monitor-panel-lab8" hidden>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button id="refresh-adts-btn" type="button" class="btn btn-primary">Refresh Live ADT Telemetry</button>
+          </div>
+          <div id="adts-output" aria-live="polite"></div>
+        </section>
+
+        <section id="monitor-panel-quality" hidden>
+          <div id="quality-gates-output" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Live Regions for Toasts & Screen Reader Announcements -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
