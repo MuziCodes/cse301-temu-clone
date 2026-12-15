@@ -1,0 +1,21 @@
+************* Module backend.db.database
+backend/db/database.py:1:0: C0302: Too many lines in module (1160/1000) (too-many-lines)
+backend/db/database.py:162:0: R0902: Too many instance attributes (15/14) (too-many-instance-attributes)
+backend/db/database.py:235:0: R0904: Too many public methods (38/20) (too-many-public-methods)
+************* Module backend.db.security
+backend/db/security.py:108:4: R0911: Too many return statements (7/6) (too-many-return-statements)
+************* Module scripts.generate_deliverables
+scripts/generate_deliverables.py:1:0: C0302: Too many lines in module (1351/1000) (too-many-lines)
+************* Module scripts.run_quality_checks
+scripts/run_quality_checks.py:1:0: R0801: Similar lines in 2 files
+==backend.db.database:[197:202]
+==backend.domain.functional_pipeline:[39:46]
+    code: str
+    discount_type: str
+    value: int
+    min_spend_cents: int
+    label: str (duplicate-code)
+
+------------------------------------------------------------------
+Your code has been rated at 9.98/10 (previous run: 9.98/10, -0.00)
+

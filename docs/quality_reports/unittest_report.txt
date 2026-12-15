@@ -1,0 +1,55 @@
+test_fifo_and_observers (test_adts.TestOrderQueue.test_fifo_and_observers) ... ok
+test_bounds_zero_deletion_and_formats (test_adts.TestSparseMatrix.test_bounds_zero_deletion_and_formats) ... ok
+test_transpose_add_and_recommendations (test_adts.TestSparseMatrix.test_transpose_add_and_recommendations) ... ok
+test_cart_undo_redo_manager (test_adts.TestStackAndUndoRedo.test_cart_undo_redo_manager) ... ok
+test_stack_operations_and_empty_errors (test_adts.TestStackAndUndoRedo.test_stack_operations_and_empty_errors) ... ok
+test_lifespan_with_workers_enabled (test_api_integration.TestLifespanWorkers.test_lifespan_with_workers_enabled) ... ok
+test_admin_portal_rbac_products_and_order_advance (test_api_integration.TestTemuApiIntegration.test_admin_portal_rbac_products_and_order_advance) ... ok
+test_cart_variants_undo_redo_and_guest_login_merge (test_api_integration.TestTemuApiIntegration.test_cart_variants_undo_redo_and_guest_login_merge) ... ok
+test_catalog_filters_reviews_and_cold_start_recs (test_api_integration.TestTemuApiIntegration.test_catalog_filters_reviews_and_cold_start_recs) ... ok
+test_checkout_polymorphic_payments_and_orders (test_api_integration.TestTemuApiIntegration.test_checkout_polymorphic_payments_and_orders) ... ok
+test_diagnostics_endpoints (test_api_integration.TestTemuApiIntegration.test_diagnostics_endpoints) ... ok
+test_seed_catalog_and_auth_lifecycle (test_api_integration.TestTemuApiIntegration.test_seed_catalog_and_auth_lifecycle) ... ok
+test_spin_wheel_and_apply_coupon (test_api_integration.TestTemuApiIntegration.test_spin_wheel_and_apply_coupon) ... ok
+test_wishlist_crud (test_api_integration.TestTemuApiIntegration.test_wishlist_crud) ... ok
+test_parallel_score_catalog (test_concurrency.TestMultiprocessingAnalytics.test_parallel_score_catalog) ... ok
+test_run_thread_vs_process_benchmark (test_concurrency.TestMultiprocessingAnalytics.test_run_thread_vs_process_benchmark) ... ok
+test_dispatcher_threads_and_status_progression (test_concurrency.TestOrderDispatcher.test_dispatcher_threads_and_status_progression) ... ok
+test_arithmetic_and_comparisons (test_domain_oop.TestMoney.test_arithmetic_and_comparisons) ... ok
+test_arithmetic_error_cases (test_domain_oop.TestMoney.test_arithmetic_error_cases) ... ok
+test_construction_and_formatting (test_domain_oop.TestMoney.test_construction_and_formatting) ... ok
+test_from_dollars (test_domain_oop.TestMoney.test_from_dollars) ... ok
+test_percent_methods (test_domain_oop.TestMoney.test_percent_methods) ... ok
+test_validation_rejects_invalid_inputs (test_domain_oop.TestMoney.test_validation_rejects_invalid_inputs) ... ok
+test_card_payment_processor_luhn (test_domain_oop.TestPaymentsAndOrders.test_card_payment_processor_luhn) ... ok
+test_cash_on_delivery_processor (test_domain_oop.TestPaymentsAndOrders.test_cash_on_delivery_processor) ... ok
+test_order_composition_and_status_progression (test_domain_oop.TestPaymentsAndOrders.test_order_composition_and_status_progression) ... ok
+test_payment_processor_is_abstract (test_domain_oop.TestPaymentsAndOrders.test_payment_processor_is_abstract) ... ok
+test_temu_wallet_processor (test_domain_oop.TestPaymentsAndOrders.test_temu_wallet_processor) ... ok
+test_category_node_aggregation (test_domain_oop.TestProductsAndCategories.test_category_node_aggregation) ... ok
+test_flash_deal_product_active_and_expired (test_domain_oop.TestProductsAndCategories.test_flash_deal_product_active_and_expired) ... ok
+test_product_validation_and_stock (test_domain_oop.TestProductsAndCategories.test_product_validation_and_stock) ... ok
+test_abstract_user_cannot_be_instantiated (test_domain_oop.TestUsers.test_abstract_user_cannot_be_instantiated) ... ok
+test_buyer_user_behavior (test_domain_oop.TestUsers.test_buyer_user_behavior) ... ok
+test_manufacturer_admin_user (test_domain_oop.TestUsers.test_manufacturer_admin_user) ... ok
+test_recovery_manager_resumes_from_partial_checkpoint (test_fault_tolerance.TestBatchSettlementRecovery.test_recovery_manager_resumes_from_partial_checkpoint) ... ok
+test_settlement_controller_recovers_zero_duplicates (test_fault_tolerance.TestBatchSettlementRecovery.test_settlement_controller_recovers_zero_duplicates) ... ok
+test_status_codes_and_inheritance (test_fault_tolerance.TestExceptionHierarchy.test_status_codes_and_inheritance) ... ok
+test_exhausts_retries_and_returns_fallback (test_fault_tolerance.TestRetryMechanism.test_exhausts_retries_and_returns_fallback) ... ok
+test_succeeds_after_transient_failures (test_fault_tolerance.TestRetryMechanism.test_succeeds_after_transient_failures) ... ok
+test_checkout_summary_coupons_and_shipping (test_functional_pipeline.TestCheckoutSummaryAndRecursion.test_checkout_summary_coupons_and_shipping) ... ok
+test_flatten_category_tree_recursive (test_functional_pipeline.TestCheckoutSummaryAndRecursion.test_flatten_category_tree_recursive) ... ok
+test_stream_lightning_deals_lazy_generator (test_functional_pipeline.TestCheckoutSummaryAndRecursion.test_stream_lightning_deals_lazy_generator) ... ok
+test_compose_and_predicates (test_functional_pipeline.TestHigherOrderAndCatalogPipeline.test_compose_and_predicates) ... ok
+test_filter_and_rank_purity_and_modes (test_functional_pipeline.TestHigherOrderAndCatalogPipeline.test_filter_and_rank_purity_and_modes) ... ok
+test_frozen_dtos_raise_on_mutation (test_functional_pipeline.TestImmutableDTOs.test_frozen_dtos_raise_on_mutation) ... ok
+test_add_item_validation_and_quantity_increment (test_shopping_cart_tdd.TestShoppingCartTDD.test_add_item_validation_and_quantity_increment) ... ok
+test_discount_and_coupon_code (test_shopping_cart_tdd.TestShoppingCartTDD.test_discount_and_coupon_code) ... ok
+test_merge_from_and_add_operator (test_shopping_cart_tdd.TestShoppingCartTDD.test_merge_from_and_add_operator) ... ok
+test_remove_and_update_quantity (test_shopping_cart_tdd.TestShoppingCartTDD.test_remove_and_update_quantity) ... ok
+test_undo_redo_and_history_depth (test_shopping_cart_tdd.TestShoppingCartTDD.test_undo_redo_and_history_depth) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 8.701s
+
+OK

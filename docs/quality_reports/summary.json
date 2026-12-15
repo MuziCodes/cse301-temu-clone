@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "generated_at": "2026-12-15T21:00:36.564426+00:00",
+  "pylint_score": 9.98,
+  "unittest_count": 50,
+  "gates": {
+    "flake8": {
+      "status": "passed",
+      "command": "flake8 backend tests run.py scripts",
+      "exit_code": 0,
+      "issues_count": 0,
+      "report_path": "docs/quality_reports/flake8_report.txt",
+      "max_line_length": 79
+    },
+    "pylint": {
+      "status": "passed",
+      "command": "pylint backend run.py scripts",
+      "exit_code": 24,
+      "score": 9.98,
+      "threshold": 9.5,
+      "report_path": "docs/quality_reports/pylint_report.txt",
+      "messages_count": 6
+    },
+    "mypy": {
+      "status": "passed",
+      "command": "mypy backend run.py scripts",
+      "exit_code": 0,
+      "errors_count": 0,
+      "report_path": "docs/quality_reports/mypy_report.txt",
+      "files_checked": 42
+    },
+    "bandit": {
+      "status": "passed",
+      "command": "bandit -r backend run.py scripts",
+      "exit_code": 0,
+      "issues_total": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "report_path": "docs/quality_reports/bandit_report.txt",
+      "lines_of_code": 6897
+    },
+    "unittest": {
+      "status": "passed",
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests_run": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report_path": "docs/quality_reports/unittest_report.txt",
+      "duration_seconds": 8.701
+    }
+  }
+}
