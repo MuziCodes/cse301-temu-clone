@@ -5,27 +5,27 @@
 **Assignment:** Project Assignment — Application #29: **Temu** (*"A rapidly growing e-commerce app offering deeply discounted consumer goods directly from manufacturers"*)  
 **Student Name:** `[Student Name]`  
 **Student ID:** `[Student ID]`  
-**Release Tag:** `v1.0.0`  
+**Release Tag:** `v1.1.0`  
 **Report Date:** December 16, 2026  
 
 ---
 
 ## 1. Executive Summary
 
-This report documents the end-to-end construction of **Temu Direct (`temu-clone`)**, a production-structured, 100% offline-resilient clone of **Temu (Assignment Application #29)** built for **CSE-301 Software Construction and Development**. Rather than generating unguarded monolithic code from a single ad-hoc prompt, the application was engineered through an **8-phase Multi-Prompt Engineering Methodology**, with each phase isolated to its own semantic Lab 11 Git feature branch and governed by explicit software engineering constraints.
+This report documents the end-to-end construction of **Temu Direct (`temu-clone`)**, a production-structured, 100% offline-resilient clone of **Temu (Assignment Application #29)** enhanced with an original signature twist—**Group-Buy Factory Drops ("Squad Deals")**—built for **CSE-301 Software Construction and Development**. Rather than generating unguarded monolithic code from a single ad-hoc prompt, the application was engineered through a **9-phase Multi-Prompt Engineering Methodology**, with each phase isolated to its own semantic Lab 11 Git feature branch and governed by explicit software engineering constraints.
 
-The resulting codebase comprises **41 Python source/script files (5,608 LOC)**, **7 `unittest` test modules (50 tests)**, and a **Pure HTML5 / CSS3 / Vanilla ES-Module frontend** with locally bundled SVG product illustrations—requiring zero Node.js build steps and zero external CDN requests during live evaluation.
+The resulting codebase comprises **46 Python source/script files (7,965 LOC)**, **8 `unittest` test modules (57 tests)**, and a **Pure HTML5 / CSS3 / Vanilla ES-Module frontend** with locally bundled SVG product illustrations—requiring zero Node.js build steps and zero external CDN requests during live evaluation.
 
 ### Verified Quality & Runtime Outcomes
 
 | Verification Gate | Command / Mechanism | Verified Result | Threshold |
 | :--- | :--- | :--- | :--- |
-| **TDD & API Suite (Lab 9)** | `.venv/bin/python -m unittest discover -s tests -v` | **50 passed, 0 failed, 0 errors, 0 skipped** (`7.718s`) | 100% Pass (`OK`) |
+| **TDD & API Suite (Lab 9)** | `.venv/bin/python -m unittest discover -s tests -v` | **57 passed, 0 failed, 0 errors, 0 skipped** | 100% Pass (`OK`) |
 | **PEP 8 Style (Lab 5)** | `.venv/bin/flake8 backend tests run.py scripts` | **0 issues** (`exit_code = 0`, max 79 chars/line) | 0 Issues |
 | **Design & Maintainability (Lab 5)** | `.venv/bin/pylint backend run.py scripts` | **9.98 / 10.00** | `>= 9.50 / 10.00` |
-| **Strict Static Typing (Lab 5)** | `.venv/bin/mypy backend run.py scripts` | **0 errors** across **41 source files** | 0 Type Errors |
-| **Security SAST (Lab 5)** | `.venv/bin/bandit -r backend run.py scripts` | **0 issues** (`0` High, `0` Medium, `0` Low across 5,608 LOC) | 0 Medium/High |
-| **Live Browser E2E (Lab 10)** | Brave Browser @ `http://127.0.0.1:8000` | **All flows verified** (Desktop `1440x900` + Mobile `390x844`) | Zero console/image errors |
+| **Strict Static Typing (Lab 5)** | `.venv/bin/mypy backend run.py scripts` | **0 errors** across **46 source files** | 0 Type Errors |
+| **Security SAST (Lab 5)** | `.venv/bin/bandit -r backend run.py scripts` | **0 issues** (`0` High, `0` Medium, `0` Low across 7,965 LOC) | 0 Medium/High |
+| **Live Browser E2E (Lab 10)** | Brave Browser @ `http://127.0.0.1:8000` | **All core + Squad Drops flows verified** (Desktop + Mobile) | Zero console/image errors |
 
 ---
 
@@ -45,13 +45,14 @@ Every laboratory module from CSE-301 maps directly to concrete code modules, aut
 | **Lab 8** | Abstract Data Types (ADTs) | `backend/adt/` (`stack_adt.py`, `queue_adt.py`, `sparse_matrix_adt.py`), `backend/domain/cart.py` | Explicit Creator/Producer/Observer/Mutator ADTs: Two-Stack `CartUndoRedoManager` (live Undo/Redo in Cart), FIFO `OrderQueue`, and COO/CSR `SparseMatrix` cosine-similarity recommendations in **SCD Monitor -> Lab 8 Custom ADTs**. |
 | **Lab 9** | TDD & Unit Testing | `tests/` (`test_domain_oop.py`, `test_shopping_cart_tdd.py`, `test_functional_pipeline.py`, `test_adts.py`, `test_fault_tolerance.py`, `test_concurrency.py`, `test_api_integration.py`) | Red -> Green -> Refactor `unittest` suite (50/50 tests passing), including Lab 9 Task 4 `ShoppingCart` rules and FastAPI `TestClient` integration tests. |
 | **Lab 10** | GUI Development using AI | `frontend/` (`index.html`, `styles/`, `js/`, `assets/products/`), `docs/screenshots/*.png` | Pure HTML5/CSS3/Vanilla ES-Module Temu storefront, native `<dialog>` Spin-the-Wheel Coupon Vault, Cart Drawer with Undo/Redo, Checkout, Admin Portal, and SCD System Monitor. |
-| **Lab 11** | Git & GitHub Workflow | Standalone `.git` repo (`main` + 8 feature branches + `--no-ff` merges + `v1.0.0`), `README.md` | One feature branch per prompt phase merged sequentially into `main` and tagged `v1.0.0`. |
+| **Lab 11** | Git & GitHub Workflow | Standalone `.git` repo (`main` + 9 feature branches + `--no-ff` merges + `v1.0.0` / `v1.1.0`), `README.md` | One feature branch per prompt phase merged sequentially into `main` and tagged `v1.1.0`. |
+| **Signature Twist** | Group-Buy Factory Drops ("Squad Deals") | `backend/domain/group_buy.py`, `backend/db/group_buy_repo.py`, `backend/concurrency/squad_simulator.py`, `backend/api/group_buy.py`, `frontend/js/squad_drops.js`, `tests/test_group_buy_tdd.py` | Buyers team up in live rooms (`3 -> -15%`, `5 -> -25%`, `10 -> -40% Wholesale`), simulate Lab 7 teammate waves under per-drop `RLock`, and lock wholesale pricing straight into Cart. |
 
 ---
 
-## 3. Multi-Prompt Engineering Methodology (8-Phase Construction Log)
+## 3. Multi-Prompt Engineering Methodology (9-Phase Construction Log)
 
-In strict compliance with the assignment mandate (*"replicate it using GEN-AI or a code generator by using the best and multiple prompts; make sure to restrict AI to use best software development practices"*), development was partitioned into **8 sequential prompt phases**. Every prompt explicitly encoded architectural boundaries, static-analysis constraints, security invariants, and verification gates before any code was accepted.
+In strict compliance with the assignment mandate (*"replicate it using GEN-AI or a code generator by using the best and multiple prompts; make sure to restrict AI to use best software development practices"*), development was partitioned into **9 sequential prompt phases** (8 core replication phases + Phase 9 Signature Twist). Every prompt explicitly encoded architectural boundaries, static-analysis constraints, security invariants, and verification gates before any code was accepted.
 
 ### Phase 1 — Project Foundation, Requirements & Planning (`feat/project-foundation-docs`)
 
@@ -182,6 +183,22 @@ In strict compliance with the assignment mandate (*"replicate it using GEN-AI or
 
 ---
 
+### Phase 9 — Signature Twist: Group-Buy Factory Drops ("Squad Deals") (`feat/group-buy-squad-drops`)
+
+- **Git Branch:** `feat/group-buy-squad-drops`
+- **Target Labs:** Signature Differentiation Twist spanning Labs 3 (OOP), 4 (FP), 5 (Quality), 6 (`SquadDropError`), 7 (Per-Drop `RLock` + Daemon Wave Simulator), 8 (Cart Undo/Redo Integration), 9 (Barrier Stress & API TDD), 10 (Modern Web Guidance UI), 11 (`v1.1.0`)
+- **Verbatim Prompt:**
+  > *"Add a signature Temu differentiation twist—Group-Buy Factory Drops ('Squad Deals')—on branch `feat/group-buy-squad-drops` so buyers team up in live rooms to unlock tiered wholesale discounts (`3 buyers = -15% Bronze Squad`, `5 buyers = -25% Silver Squad`, `10 buyers = -40% Factory Wholesale`). Implement: (1) `backend/domain/group_buy.py` (`GroupBuyCampaign`, `SquadDropSpec`, `SquadMember`) with private encapsulation and `SquadDropError` (HTTP `409`); (2) pure functional `evaluate_squad_tier` and `apply_squad_discount_cents` plus `squad_savings_cents` in `PricingSummary`; (3) dedicated `GroupBuyRepository` in `backend/db/group_buy_repo.py` keeping `database.py` cohesive and auto-seeding 6 active drops; (4) `SquadDropCoordinator` in `backend/concurrency/squad_simulator.py` using per-drop `threading.RLock` and named daemon wave threads; (5) `/api/squad-drops` router claiming locked wholesale prices directly into `ShoppingCart`; (6) Squad Drops storefront strip + interactive `<dialog id='squad-dialog'>` with styled native `<progress>` bars following Modern Web Guidance; (7) `tests/test_group_buy_tdd.py` with a 10-thread `threading.Barrier` oversell stress test; and (8) updated docs, screenshots, deliverables, and tag `v1.1.0`."*
+- **Explicit AI Best-Practice Restrictions Enforced:**
+  - Dedicated `GroupBuyRepository` module (Single Responsibility Principle) instead of bloating `database.py`.
+  - Per-drop `threading.RLock` + atomic SQLite `PRIMARY KEY (drop_id, member_id)` preventing overselling or double joins under real multi-threaded contention.
+  - Zero `assert` statements in production `backend/` code (Bandit `B101` clean), zero `import random` (`secrets.randbelow`), and separate vendor pseudo-element CSS rules (`::-webkit-progress-value`, `::-moz-progress-bar`) per Modern Web Guidance.
+- **Engineering Rationale:** Differentiates the project beyond a basic Temu clone by turning Temu's factory-direct value proposition into an interactive crowd-pricing wholesale engine that live-demonstrates OOP, pure FP, concurrency locking, exception handling, and TDD in one 60-second classroom showcase.
+- **Files Produced:** `backend/domain/group_buy.py`, `backend/db/group_buy_repo.py`, `backend/concurrency/squad_simulator.py`, `backend/api/group_buy.py`, `frontend/js/squad_drops.js`, `tests/test_group_buy_tdd.py`, `docs/screenshots/desktop_squad_drops.png`, plus integration hooks across `functional_pipeline.py`, `exceptions.py`, `cart.py`, `app.py`, `diagnostics.py`, `index.html`, and `components.css`.
+- **Verification Evidence:** **7 new TDD tests** (including 10-thread barrier stress test confirming exact `5/5` slots & `0` oversells) brought the suite to **57/57 passing**; `flake8` 0, `pylint` 9.98/10, `mypy` 0 across 46 files, `bandit` 0 across 7,965 LOC; live Brave walkthrough verified `7/10 -> 10/10` `-40% Factory Wholesale ($4.79)` claimed into Cart with `Squad Wholesale Savings: -$3.20`.
+
+---
+
 ## 4. Lab 5 Before / After Refactoring Summary
 
 During Phase 8 quality hardening (detailed in `docs/quality_reports/refactoring_summary.md`), the codebase underwent targeted architectural refactorings to exceed all Lab 5 static-analysis thresholds:
@@ -246,8 +263,13 @@ Mobile-optimized header, stacked hero CTA, and 2-column compact product grid ver
 
 ![Mobile Storefront](screenshots/mobile_storefront.png)
 
+### 5.9 Signature Twist — Group-Buy Factory Drops (Squad Deals Room)
+Interactive Squad Deals Room modal (`#squad-dialog`) displaying `SQD-MAGSAFE-03` (`Magnetic MagSafe Car Mount`) reaching **`10 / 10` slots filled** via per-drop `RLock` and Lab 7 daemon thread simulation, turning the native `<progress>` bar Factory Green and unlocking **`-40% Factory Wholesale ($4.79 vs $7.99; Extra Squad Savings -$3.20)`** ready to claim directly into the Shopping Cart.
+
+![Group-Buy Factory Drops Squad Deals Room](screenshots/desktop_squad_drops.png)
+
 ---
 
 ## 6. Conclusion
 
-By combining strict upfront engineering constraints, an 8-phase prompt-per-branch workflow, Test-Driven Development, automated static analysis, and a 100% offline-resilient runtime, **Temu Direct (`temu-clone`)** satisfies both the e-commerce functional replication goal and all 11 CSE-301 Software Construction & Development laboratory competencies.
+By combining strict upfront engineering constraints, a 9-phase prompt-per-branch workflow, an original Group-Buy Factory Drops crowd-pricing twist, Test-Driven Development, automated static analysis, and a 100% offline-resilient runtime, **Temu Direct (`temu-clone`)** satisfies both the e-commerce replication goal and all 11 CSE-301 Software Construction & Development laboratory competencies.

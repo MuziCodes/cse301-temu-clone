@@ -748,11 +748,254 @@ table.data-table th {
 @media (max-width: 767px) {
   .pd-grid,
   .wheel-layout,
-  .form-grid {
+  .form-grid,
+  .squad-tiers-grid,
+  .squad-room-header {
     grid-template-columns: 1fr;
   }
 
   .wheel-stage {
     margin-inline: auto;
   }
+}
+
+/* Native Modal Scroll Containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Group-Buy Factory Drops ("Squad Deals" Twist) */
+.btn-squad-nav {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+  color: #166534;
+}
+
+.btn-squad-nav:hover {
+  background: #DCFCE7;
+}
+
+.btn-factory {
+  background: var(--factory-green);
+  color: #FFFFFF;
+  border-color: var(--factory-green);
+}
+
+.btn-factory:hover:not(:disabled) {
+  background: #0A6332;
+}
+
+.squad-highlight-section {
+  border-color: #FED7AA;
+  background: linear-gradient(180deg, #FFFBF7 0%, #FFFFFF 45%);
+}
+
+.squad-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.squad-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.squad-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: #FB923C;
+}
+
+.squad-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.squad-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.squad-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.squad-card-title {
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.squad-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.squad-next-hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--factory-green);
+}
+
+.squad-price-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+/* Native <progress> Styled per Modern Web Guidance (separate vendor pseudos) */
+progress.squad-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 10px;
+  --progress-bar-radius: 999px;
+  --progress-bar-track: #E2E8F0;
+  --progress-bar-fill: var(--temu-orange);
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+progress.squad-progress.wholesale {
+  --progress-bar-fill: var(--factory-green);
+}
+
+progress.squad-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.squad-progress::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+}
+
+progress.squad-progress::-moz-progress-bar {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+}
+
+.squad-room-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.squad-room-header {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.squad-room-img {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.squad-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.squad-tier-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.squad-tier-box.unlocked {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+}
+
+.squad-tier-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.squad-tier-box.unlocked .squad-tier-label {
+  color: var(--factory-green);
+}
+
+.squad-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.squad-member-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.squad-member-chip.live {
+  border-color: #FDBA74;
+  background: #FFF7ED;
+  color: #9A3412;
+}
+
+.squad-member-chip.sim {
+  border-color: #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+}
+
+.squad-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
 }

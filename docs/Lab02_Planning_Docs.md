@@ -106,7 +106,8 @@ Key stakeholders include:
 | Phase 5: Fault Tolerance & Recovery (Lab 6) | Planned | Implement `TemuAppError`, retry, and 3-file atomic checkpoint settlement. | 12/15/2026 | Pending | 0% | `feat/fault-tolerance-recovery` |
 | Phase 6: SQLite, Security & FastAPI (Labs 5–6, 9) | Planned | Build `DatabaseManager`, PBKDF2/HMAC auth, 48-SKU seeder, REST API, `run.py`. | 12/16/2026 | Pending | 0% | `feat/tdd-sqlite-fastapi` |
 | Phase 7: Offline Temu Web UI (Lab 10) | Planned | Build Storefront, Coupon Wheel, Cart Drawer, Checkout, Admin, SCD Monitor, SVGs. | 12/16/2026 | Pending | 0% | `feat/temu-web-ui` |
-| Phase 8: Quality Gates, Deliverables & Release | Planned | Run `run_quality_checks.py`, capture screenshots, build `.docx`/`.xlsx`, tag `v1.0.0`. | 12/16/2026 | Pending | 0% | `chore/static-analysis-refactor`, tag `v1.0.0` |
+| Phase 8: Quality Gates, Deliverables & Release | Completed | Run `run_quality_checks.py`, capture screenshots, build `.docx`/`.xlsx`, tag `v1.0.0`. | 12/16/2026 | 12/16/2026 | 100% | `chore/static-analysis-refactor`, tag `v1.0.0` |
+| Phase 9: Signature Twist — Group-Buy Factory Drops | Completed | Build `GroupBuyCampaign` OOP, pure tier pricing, per-drop `RLock` slot coordinator, Squad Room UI, TDD suite & tag `v1.1.0`. | 12/16/2026 | 12/16/2026 | 100% | `feat/group-buy-squad-drops`, tag `v1.1.0` |
 
 ### Issues
 
@@ -152,7 +153,8 @@ Key stakeholders include:
 | **5. Lab 6 Fault Tolerance** | `feat/fault-tolerance-recovery` | 12/15 21:00 | 12/15 22:30 | 1.5 hrs | Phase 1 | `     [======]                 ` | Next |
 | **6. SQLite, Security & FastAPI** | `feat/tdd-sqlite-fastapi` | 12/15 23:00 | 12/16 01:00 | 2.0 hrs | Phases 2–5 | `             [========]       ` | Planned |
 | **7. Offline Temu Web UI** | `feat/temu-web-ui` | 12/16 01:00 | 12/16 02:30 | 1.5 hrs | Phase 6 | `                     [======] ` | Planned |
-| **8. QA Gates, Docs & Tag v1.0.0** | `chore/static-analysis-refactor` | 12/16 02:30 | 12/16 03:30 | 1.0 hr | Phases 6–7 | `                           [==]` | Planned |
+| **8. QA Gates, Docs & Tag v1.0.0** | `chore/static-analysis-refactor` | 12/16 02:30 | 12/16 03:30 | 1.0 hr | Phases 6–7 | `                           [==]` | Completed |
+| **9. Twist: Group-Buy Squad Drops (v1.1.0)** | `feat/group-buy-squad-drops` | 12/16 02:55 | 12/16 03:30 | 0.6 hr | Phase 8 | `                             [=]` | Completed |
 
 ---
 

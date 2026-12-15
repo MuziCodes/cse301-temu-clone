@@ -17,11 +17,14 @@ from backend.api.cart import router as cart_router
 from backend.api.coupons import router as coupons_router
 from backend.api.deps import AppContainer
 from backend.api.diagnostics import router as diagnostics_router
+from backend.api.group_buy import router as group_buy_router
 from backend.api.orders import router as orders_router
 from backend.api.products import router as products_router
 from backend.api.wishlist import router as wishlist_router
 from backend.concurrency.order_worker import OrderDispatcher
+from backend.concurrency.squad_simulator import SquadDropCoordinator
 from backend.db.database import DatabaseManager
+from backend.db.group_buy_repo import GroupBuyRepository
 from backend.db.security import TokenService
 from backend.db.seed_data import seed_database
 from backend.resilience.exceptions import TemuAppError
@@ -53,6 +56,9 @@ def create_app(
     async def lifespan(fastapi_app: FastAPI) -> AsyncIterator[None]:
         db = DatabaseManager(resolved_db)
         seed_database(db)
+        group_buy_repo = GroupBuyRepository(resolved_db)
+        group_buy_repo.seed_default_drops(db)
+        squad_coordinator = SquadDropCoordinator(group_buy_repo)
         token_service = TokenService()
         order_queue: OrderQueue[str] = OrderQueue()
         dispatcher = OrderDispatcher(store=db, order_queue=order_queue)
@@ -61,17 +67,20 @@ def create_app(
             token_service=token_service,
             order_queue=order_queue,
             dispatcher=dispatcher,
+            group_buy_repo=group_buy_repo,
+            squad_coordinator=squad_coordinator,
         )
         if start_workers:
             dispatcher.start()
         try:
             yield
         finally:
+            squad_coordinator.stop()
             dispatcher.stop()
 
     app = FastAPI(
         title="CSE-301 Temu Clone API",
-        version="1.0.0",
+        version="1.1.0",
         lifespan=lifespan,
     )
 
@@ -89,6 +98,7 @@ def create_app(
     app.include_router(wishlist_router)
     app.include_router(cart_router)
     app.include_router(coupons_router)
+    app.include_router(group_buy_router)
     app.include_router(orders_router)
     app.include_router(admin_router)
     app.include_router(diagnostics_router)

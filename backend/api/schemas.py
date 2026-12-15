@@ -103,3 +103,24 @@ class FaultDemoRequest(BaseModel):
     """Lab 6 fault-recovery batch settlement demo payload."""
 
     fail_at_index: int | None = 7
+
+
+class SquadDropCreateRequest(BaseModel):
+    """Create a new Group-Buy Factory Drop campaign payload."""
+
+    sku: str = Field(min_length=1)
+    max_slots: int = Field(default=10, ge=3, le=20)
+
+
+class SquadSimulateWaveRequest(BaseModel):
+    """Trigger simulated teammates joining a Squad Drop."""
+
+    count: int = Field(default=3, ge=1, le=5)
+    delay_seconds: float = Field(default=0.4, ge=0.0, le=2.0)
+    sync: bool = False
+
+
+class SquadClaimCartRequest(BaseModel):
+    """Claim unlocked Squad Drop wholesale price into ShoppingCart."""
+
+    quantity: int = Field(default=1, ge=1, le=10)

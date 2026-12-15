@@ -28,10 +28,10 @@ refactorings applied across the CSE-301 Temu Clone codebase (`backend/`,
 | Quality Gate | Pre-Refactor Baseline Issues | Post-Refactor Verified Result | Acceptance Threshold |
 | :--- | :--- | :--- | :--- |
 | **Flake8** (`flake8 backend tests run.py scripts`) | `E501` line-length violations (`> 79` chars) in catalog specs, SQL queries, and diagnostic helpers | **0 issues** (`exit_code = 0`) | 0 errors / warnings |
-| **Pylint** (`pylint backend run.py scripts`) | `R0913`/`R0917` too-many-arguments on domain & DB constructors; coupling warnings | **9.98 / 10.00** (`scripts/run_quality_checks.py`: **10.00 / 10.00**) | `>= 9.50 / 10.00` |
-| **Mypy** (`mypy backend run.py scripts`) | Untyped helpers & unguarded `multiprocessing` queue/lock annotations | **0 errors** across **41 source files** | 0 type errors |
-| **Bandit** (`bandit -r backend run.py scripts`) | `B311` (`random` usage risk), `B105`/`B106` (demo credential literal risk), subprocess checks | **0 issues** (`0` High, `0` Medium, `0` Low across **5,608 LOC**) | 0 Medium/High (target 0 overall) |
-| **Unittest** (`python -m unittest discover -s tests -v`) | Pending end-to-end integration & concurrency coverage | **50 passed, 0 failed, 0 errors, 0 skipped** | 100% pass (`OK`) |
+| **Pylint** (`pylint backend run.py scripts`) | `R0913`/`R0917` too-many-arguments on domain & DB constructors; coupling warnings | **9.98 / 10.00** (v1.1.0 incl. Group-Buy Squad Drops) | `>= 9.50 / 10.00` |
+| **Mypy** (`mypy backend run.py scripts`) | Untyped helpers & unguarded `multiprocessing` queue/lock annotations | **0 errors** across **46 source files** | 0 type errors |
+| **Bandit** (`bandit -r backend run.py scripts`) | `B311` (`random` usage risk), `B105`/`B106` (demo credential literal risk), `B101` assert & subprocess checks | **0 issues** (`0` High, `0` Medium, `0` Low across **7,965 LOC**) | 0 Medium/High (target 0 overall) |
+| **Unittest** (`python -m unittest discover -s tests -v`) | Pending end-to-end integration, concurrency barrier & Squad Drops coverage | **57 passed, 0 failed, 0 errors, 0 skipped** | 100% pass (`OK`) |
 
 ---
 
@@ -127,6 +127,25 @@ types can trigger `E501` (`> 79` chars) or `mypy` strict-mode errors.
   `os.fsync` + `os.replace`) in `backend/resilience/primary_processor.py` and
   `try`/`except`/`else`/`finally` retry semantics in
   `backend/resilience/retry.py`.
+
+### 3.5 Single-Responsibility Repository Isolation (v1.1.0 Twist)
+
+**Problem:** Adding the **Group-Buy Factory Drops ("Squad Deals")** signature
+twist directly inside `backend/db/database.py` would have increased class size
+and diluted single-responsibility boundaries.
+
+**Refactoring:**
+- Created a dedicated, cohesive repository module `backend/db/group_buy_repo.py`
+  (`GroupBuyRepository`) alongside `backend/domain/group_buy.py`
+  (`GroupBuyCampaign`, `SquadDropSpec`, `SquadMember`),
+  `backend/concurrency/squad_simulator.py` (`SquadDropCoordinator`), and
+  `backend/api/group_buy.py`.
+- Reused `serialize_cart()` from `backend/api/cart.py` to avoid duplicate cart
+  serialization logic (`R0801`) and replaced internal `assert` checks with
+  explicit `ResourceNotFoundError` raises (`B101` Bandit-clean).
+
+**Outcome:** Preserved `9.98 / 10.00` Pylint, `0` Flake8, `0` Mypy across `46`
+files, `0` Bandit across `7,965` LOC, and `57 / 57` passing tests.
 
 ---
 

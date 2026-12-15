@@ -213,6 +213,37 @@ export const api = {
     });
   },
 
+  // Group-Buy Factory Drops ("Squad Deals" Signature Twist)
+  listSquadDrops() {
+    return request("/api/squad-drops");
+  },
+  getSquadDrop(dropId) {
+    return request(`/api/squad-drops/${encodeURIComponent(dropId)}`);
+  },
+  createSquadDrop(sku, maxSlots = 10) {
+    return request("/api/squad-drops", {
+      method: "POST",
+      body: { sku, max_slots: maxSlots },
+    });
+  },
+  joinSquadDrop(dropId) {
+    return request(`/api/squad-drops/${encodeURIComponent(dropId)}/join`, {
+      method: "POST",
+    });
+  },
+  simulateSquadWave(dropId, count = 3, delaySeconds = 0.45) {
+    return request(`/api/squad-drops/${encodeURIComponent(dropId)}/simulate-wave`, {
+      method: "POST",
+      body: { count, delay_seconds: delaySeconds, sync: false },
+    });
+  },
+  claimSquadToCart(dropId, quantity = 1) {
+    return request(`/api/squad-drops/${encodeURIComponent(dropId)}/claim-to-cart`, {
+      method: "POST",
+      body: { quantity },
+    });
+  },
+
   // Diagnostics (SCD Monitor)
   getDiagnosticsOverview() {
     return request("/api/diagnostics/overview");

@@ -266,8 +266,9 @@ def build_lab01_docx(out_path: Path) -> None:
         "In Scope:",
         "Buyer Storefront (search, nested categories, price slider, "
         "Lightning Deals, reviews, wishlist, SparseMatrix recommendations); "
-        "Spin-the-Wheel Coupon Vault; Cart Drawer with Two-Stack Undo/Redo; "
-        "Polymorphic Checkout; Manufacturer Admin Portal; SCD System Monitor.",
+        "Signature Twist Group-Buy Factory Drops ('Squad Deals' tiered "
+        "wholesale rooms); Spin-the-Wheel Coupon Vault; Cart Drawer with "
+        "Two-Stack Undo/Redo; Polymorphic Checkout; Admin & SCD Monitor.",
     )
     _add_bullet(
         doc,
@@ -309,6 +310,9 @@ def build_lab01_docx(out_path: Path) -> None:
             [RELEASE_DATE, "M5: QA & Release v1.0.0",
              "5 quality gates, screenshots, Office", "M1-M4 on main",
              "Brave, run_quality_checks.py", "Tagged v1.0.0 portfolio"],
+            [RELEASE_DATE, "M6: Twist Squad Drops v1.1.0",
+             "Group-Buy OOP/FP/RLock/UI/TDD", "v1.0.0 on main",
+             "GroupBuyCampaign, Squad UI", "Tagged v1.1.0 with twist"],
         ],
     )
     _add_heading(doc, "Project Description", 1)
@@ -380,6 +384,9 @@ def build_lab01_docx(out_path: Path) -> None:
         ("TEST #3", "Verify Lab 6/7/8/9 live diagnostics in SCD Monitor.",
          "CSE-301 Course Instructor.",
          "Run Lab 6 (20/20, 0 dup), Lab 7 (200k IPC), Lab 8, Quality."),
+        ("TEST #4", "Verify Group-Buy Factory Drops ('Squad Deals') twist.",
+         "Demo Buyer & CSE-301 Instructor.",
+         "Open Squad Room -> Join -> Simulate Wave -> 40% Wholesale -> Cart."),
     ]
     for label, obj, usr, tsk in tests:
         _add_heading(doc, label, 2)
@@ -1061,11 +1068,44 @@ def _phase_prompt_records() -> list[PhasePromptRecord]:
                 "50/50 unittest, flake8 0, pylint 9.98/10, mypy 0, bandit 0."
             ),
         ),
+        PhasePromptRecord(
+            phase="Phase 9 — Signature Twist: Group-Buy Factory Drops",
+            branch="feat/group-buy-squad-drops",
+            labs="Labs 3, 4, 6, 7, 8, 9, 10, 11 (Twist)",
+            prompt=(
+                "Add Group-Buy Factory Drops ('Squad Deals') where buyers "
+                "team up in live rooms to unlock wholesale tiers (3=-15%, "
+                "5=-25%, 10=-40%) with GroupBuyCampaign OOP, pure functional "
+                "evaluate_squad_tier, dedicated GroupBuyRepository, per-drop "
+                "RLock SquadDropCoordinator + daemon wave threads, /api/"
+                "squad-drops router locking wholesale prices into Cart, "
+                "native <progress>/<dialog> Squad Room UI, barrier stress "
+                "tests, updated deliverables, and release tag v1.1.0."
+            ),
+            restrictions=(
+                "Dedicated GroupBuyRepository (SRP); per-drop threading.RLock "
+                "+ SQLite PK preventing oversells; zero assert in backend/ "
+                "(Bandit B101); secrets CSPRNG; Modern Web Guidance progress."
+            ),
+            rationale=(
+                "Differentiates the app beyond a clone by turning Temu's "
+                "factory-direct pricing into a live social crowd-wholesale "
+                "engine spanning OOP, FP, Concurrency, ADTs, and TDD."
+            ),
+            outputs=(
+                "group_buy.py, group_buy_repo.py, squad_simulator.py, "
+                "api/group_buy.py, squad_drops.js, test_group_buy_tdd.py."
+            ),
+            evidence=(
+                "57/57 unittest (incl. 10-thread barrier stress), flake8 0, "
+                "pylint 9.97/10, mypy 0, bandit 0, live 40% wholesale claim."
+            ),
+        ),
     ]
 
 
 def _screenshot_entries() -> list[ScreenshotEntry]:
-    """Return ordered metadata for all 8 captured UI screenshots."""
+    """Return ordered metadata for all 9 captured UI screenshots."""
     return [
         ScreenshotEntry(
             "desktop_storefront.png",
@@ -1123,6 +1163,13 @@ def _screenshot_entries() -> list[ScreenshotEntry]:
             "compact grid verified at 390x844 viewport.",
             2.6,
         ),
+        ScreenshotEntry(
+            "desktop_squad_drops.png",
+            "Figure 9 — Signature Twist: Group-Buy Factory Drops Room",
+            "SQD-MAGSAFE-03 reaching 10/10 slots via per-drop RLock & Lab 7 "
+            "wave thread, unlocking -40% Factory Wholesale ($4.79 vs $7.99).",
+            6.2,
+        ),
     ]
 
 
@@ -1140,8 +1187,8 @@ def build_prompt_report_docx(out_path: Path, project_root: Path) -> None:
     _add_heading(doc, "CSE-301 Software Construction & Development", 1)
     _add_heading(doc, "Multi-Prompt Engineering & Construction Report", 0)
     sub = doc.add_paragraph(
-        "Application #29: Temu — Offline-Resilient Factory-Direct "
-        "E-Commerce Platform"
+        "Application #29: Temu + Group-Buy Factory Drops ('Squad Deals') "
+        "Signature Twist"
     )
     sub.runs[0].font.size = Pt(12)
     sub.runs[0].bold = True
@@ -1153,7 +1200,7 @@ def build_prompt_report_docx(out_path: Path, project_root: Path) -> None:
             ["Course", COURSE_LABEL],
             ["Institution", "Department of Computer Science, UIT University"],
             ["Semester", "Fall 2026"],
-            ["Release Tag", "v1.0.0"],
+            ["Release Tag", "v1.1.0"],
             ["Submission Date", RELEASE_DATE],
         ],
     )
@@ -1161,11 +1208,12 @@ def build_prompt_report_docx(out_path: Path, project_root: Path) -> None:
 
     _add_heading(doc, "1. Executive Summary & Verified Quality Metrics", 1)
     doc.add_paragraph(
-        f"Temu Direct (temu-clone) was constructed across 8 disciplined "
+        f"Temu Direct (temu-clone) was constructed across 9 disciplined "
         f"AI-assisted prompt phases mapped 1:1 to Lab 11 Git feature "
-        f"branches. The codebase spans {mypy_files} Python source files "
-        f"({bandit_loc} LOC), {unit_cnt} unittest cases, and a pure "
-        f"HTML5/CSS3/Vanilla JS storefront with locally bundled SVG assets."
+        f"branches, culminating in the Group-Buy Factory Drops ('Squad "
+        f"Deals') crowd-wholesale signature twist. The codebase spans "
+        f"{mypy_files} Python source files ({bandit_loc} LOC), {unit_cnt} "
+        f"unittest cases, and a pure HTML5/CSS3/Vanilla JS storefront."
     )
     _add_styled_table(
         doc,
@@ -1206,15 +1254,17 @@ def build_prompt_report_docx(out_path: Path, project_root: Path) -> None:
              "OrderDispatcher + 200,000 IPC counter in SCD Monitor Lab 7"],
             ["Lab 8", "Custom ADTs", "backend/adt/* (Stack/Queue/CSR)",
              "Cart Undo/Redo stacks, OrderQueue, CSR recommendations"],
-            ["Lab 9", "TDD & Testing", "tests/ (7 suites, 50 tests)",
-             "Red->Green->Refactor ShoppingCart & FastAPI TestClient"],
+            ["Lab 9", "TDD & Testing", f"tests/ (8 suites, {unit_cnt} tests)",
+             "ShoppingCart, Squad barrier stress & FastAPI TestClient"],
             ["Lab 10", "AI-Driven GUI", "frontend/ + docs/screenshots/*.png",
-             "Storefront, Coupon Wheel, Cart, Admin, SCD Monitor"],
-            ["Lab 11", "Git Workflow", ".git (8 feature branches) + README",
-             "Sequential --no-ff merges into main + tag v1.0.0"],
+             "Storefront, Squad Drops, Wheel, Cart, Admin, SCD Monitor"],
+            ["Lab 11", "Git Workflow", ".git (9 feature branches) + README",
+             "Sequential --no-ff merges into main + tags v1.0.0/v1.1.0"],
+            ["Twist", "Group-Buy Drops", "group_buy.py, squad_drops.js",
+             "3/5/10 buyer tiers (-15/-25/-40%), RLock wave sim -> Cart"],
         ],
     )
-    _add_heading(doc, "3. 8-Phase Multi-Prompt Engineering Log", 1)
+    _add_heading(doc, "3. 9-Phase Multi-Prompt Engineering Log", 1)
     for rec in _phase_prompt_records():
         _add_heading(doc, f"{rec.phase} ({rec.branch})", 2)
         _add_styled_table(
@@ -1289,10 +1339,10 @@ def verify_deliverables(deliverables_dir: Path) -> None:
             raise ValueError(f"{filename} has too few tables")
         if (
             filename == "Prompt_Engineering_Report.docx"
-            and len(loaded.inline_shapes) != 8
+            and len(loaded.inline_shapes) != 9
         ):
             raise ValueError(
-                f"Expected 8 embedded images, got {len(loaded.inline_shapes)}"
+                f"Expected 9 embedded images, got {len(loaded.inline_shapes)}"
             )
 
     wb = openpyxl.load_workbook(
