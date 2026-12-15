@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Toys and Hobbies category artwork">
+  <defs>
+    <linearGradient id="bg-toys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="24" fill="url(#bg-toys)"/>
+  <circle cx="160" cy="160" r="106" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="92" y="156" width="64" height="64" rx="12" fill="#FB7701"/>
+  <rect x="164" y="156" width="64" height="64" rx="12" fill="#0D7A3F"/>
+  <rect x="128" y="92" width="64" height="64" rx="12" fill="#E52E2E"/>
+  <circle cx="124" cy="188" r="10" fill="#FFFFFF" opacity="0.88"/>
+  <circle cx="196" cy="188" r="10" fill="#FFFFFF" opacity="0.88"/>
+  <circle cx="160" cy="124" r="10" fill="#FFFFFF" opacity="0.88"/>
+  <path d="M108 232h104" stroke="#1F2430" stroke-width="8" stroke-linecap="round"/>
+</svg>
