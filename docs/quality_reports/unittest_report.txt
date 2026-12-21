@@ -52,11 +52,12 @@ test_apply_squad_discount_and_checkout_summary (test_group_buy_tdd.TestSquadFunc
 test_evaluate_squad_tier_thresholds (test_group_buy_tdd.TestSquadFunctionalTierPricing.test_evaluate_squad_tier_thresholds) ... ok
 test_add_item_validation_and_quantity_increment (test_shopping_cart_tdd.TestShoppingCartTDD.test_add_item_validation_and_quantity_increment) ... ok
 test_discount_and_coupon_code (test_shopping_cart_tdd.TestShoppingCartTDD.test_discount_and_coupon_code) ... ok
+test_invalid_name_and_non_finite_price_regressions (test_shopping_cart_tdd.TestShoppingCartTDD.test_invalid_name_and_non_finite_price_regressions) ... ok
 test_merge_from_and_add_operator (test_shopping_cart_tdd.TestShoppingCartTDD.test_merge_from_and_add_operator) ... ok
 test_remove_and_update_quantity (test_shopping_cart_tdd.TestShoppingCartTDD.test_remove_and_update_quantity) ... ok
 test_undo_redo_and_history_depth (test_shopping_cart_tdd.TestShoppingCartTDD.test_undo_redo_and_history_depth) ... ok
 
 ----------------------------------------------------------------------
-Ran 57 tests in 9.163s
+Ran 58 tests in 9.918s
 
 OK

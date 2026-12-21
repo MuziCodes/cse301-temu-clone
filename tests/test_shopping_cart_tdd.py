@@ -66,6 +66,18 @@ class TestShoppingCartTDD(unittest.TestCase):
             cart.apply_discount(-1.0)
         with self.assertRaises(ValueError):
             cart.apply_discount(101.0)
+        with self.assertRaises(ValueError):
+            cart.apply_discount(float("nan"))
+        with self.assertRaises(ValueError):
+            cart.apply_discount(float("inf"))
+
+    def test_invalid_name_and_non_finite_price_regressions(self) -> None:
+        cart = ShoppingCart()
+        with self.assertRaises(TypeError):
+            cart.add_item(123, 10.0, 1)  # type: ignore[arg-type]
+        for bad_price in [float("inf"), float("-inf"), float("nan")]:
+            with self.assertRaises(ValueError):
+                cart.add_item("Gadget", bad_price, 1)
 
     def test_undo_redo_and_history_depth(self) -> None:
         cart = ShoppingCart()

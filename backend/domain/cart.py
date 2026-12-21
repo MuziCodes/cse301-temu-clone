@@ -1,6 +1,7 @@
 """ShoppingCart domain model with variant keying and Lab 8 Undo/Redo."""
 
 from dataclasses import dataclass
+import math
 
 from backend.adt.stack_adt import CartUndoRedoManager
 from backend.domain.money import Money
@@ -59,9 +60,12 @@ class ShoppingCart:
         if isinstance(price, Money):
             cents = price.cents
         elif isinstance(price, (int, float)) and not isinstance(price, bool):
-            if price <= 0:
+            numeric = float(price)
+            if not math.isfinite(numeric):
+                raise ValueError("Item price must be finite.")
+            if numeric <= 0:
                 raise ValueError("Item price must be greater than zero.")
-            cents = round(float(price) * 100)
+            cents = round(numeric * 100)
         else:
             raise TypeError("Price must be a float, int, or Money instance.")
         if cents <= 0:
@@ -102,6 +106,8 @@ class ShoppingCart:
         variant: str = "Standard",
     ) -> None:
         """Add or increment a variant-keyed item and record undo history."""
+        if not isinstance(name, str):
+            raise TypeError("Item name must be a string.")
         if not name or not name.strip():
             raise ValueError("Item name must be non-empty.")
         if isinstance(quantity, bool) or not isinstance(quantity, int):

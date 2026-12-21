@@ -23,7 +23,7 @@ scripts/run_quality_checks.py:1:0: R0801: Similar lines in 2 files
 scripts/run_quality_checks.py:1:0: R0801: Similar lines in 2 files
 ==backend.api.cart:[151:158]
 ==backend.api.group_buy:[184:191]
-    )
+        )
 
     cart_key = resolve_cart_key(request, user)
     cart = container.get_or_create_cart(cart_key)
@@ -40,5 +40,5 @@ scripts/run_quality_checks.py:1:0: R0801: Similar lines in 2 files
     label: str (duplicate-code)
 
 ------------------------------------------------------------------
-Your code has been rated at 9.98/10 (previous run: 9.97/10, +0.00)
+Your code has been rated at 9.98/10 (previous run: 9.98/10, +0.00)
 
